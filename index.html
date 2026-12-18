@@ -12,7 +12,7 @@
   --paper: #f8f5ef;
   --paper-edge: #e5dfd2;
   --ink: #141417;
-  --ink-muted: #52525b;
+  --ink-muted: #a1a1aa;
   --amber: #e2956b;
   --hud-green: #4ade80;
   --hud-red: #f87171;
@@ -28,7 +28,7 @@ html, body {
   height: 100vh;
   overflow: hidden;
   background: #07080b;
-  color: var(--ink);
+  color: #f4f4f5;
   font-family: var(--font-sans);
   user-select: none;
   cursor: none;
@@ -120,37 +120,38 @@ html, body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 46px 5vw 135px;
+  padding: 36px 4vw 125px;
+  overflow-y: auto;
 }
 
 .exhibit-title {
   text-align: center;
   color: #f8f4ec;
-  margin-bottom: 28px;
+  margin-bottom: 22px;
   text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
 }
 .exhibit-title h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+  font-size: clamp(2rem, 3.4vw, 3rem);
   font-weight: 700;
   letter-spacing: 0.04em;
 }
 .exhibit-title p {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: rgba(248, 244, 236, 0.8);
-  margin-top: 6px;
+  margin-top: 5px;
 }
 
-/* Clean 4-Column Organized Monolith Row */
+/* Clean 5-Column Organized Monolith Row (Expanded for Experience) */
 .exhibit-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(160px, 224px));
-  gap: clamp(16px, 2.4vw, 30px);
+  grid-template-columns: repeat(5, minmax(150px, 205px));
+  gap: clamp(14px, 2vw, 24px);
   width: 100%;
-  max-width: 1020px;
+  max-width: 1160px;
   justify-content: center;
   align-items: end;
 }
@@ -175,39 +176,43 @@ html, body {
   filter: drop-shadow(0 30px 42px rgba(0, 0, 0, 0.65));
 }
 
-/* Realistic Matte Acrylic + Archival Frame */
+/* Dark-Mode Glassmorphic Acrylic Frames */
 .glass-frame {
   width: 100%;
   aspect-ratio: 4 / 4.4;
-  background: linear-gradient(155deg, rgba(250, 247, 240, 0.94) 0%, rgba(226, 219, 206, 0.88) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  border-radius: 3px;
-  padding: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 6px;
+  padding: 10px;
   box-shadow:
-    0 26px 46px rgba(0, 0, 0, 0.48),
-    0 4px 12px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 #ffffff;
+    0 24px 44px rgba(0, 0, 0, 0.52),
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: relative;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.glass-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(130deg, rgba(255,255,255,0.28) 0%, transparent 45%);
-  pointer-events: none;
+.exhibit-card:hover .glass-frame {
+  border-color: rgba(226, 149, 107, 0.45);
+  box-shadow:
+    0 28px 52px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(226, 149, 107, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .frame-window {
   width: 100%;
   height: 74%;
-  background: #14171f;
+  background: rgba(12, 14, 20, 0.75);
+  border-radius: 4px;
   overflow: hidden;
   position: relative;
-  box-shadow: inset 0 3px 12px rgba(0,0,0,0.55);
+  box-shadow: inset 0 3px 12px rgba(0,0,0,0.65);
 }
 
 .frame-window img {
@@ -253,35 +258,35 @@ html, body {
   align-items: center;
   padding-top: 8px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: #27272a;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
 }
 .frame-caption strong {
   font-family: var(--font-sans);
-  font-size: 0.83rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #141417;
+  color: #f4f4f5;
 }
 .status-led {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #a1a1aa;
+  background: #71717a;
   transition: all 0.3s;
 }
 .exhibit-card.captured .status-led {
-  background: #10b981;
-  box-shadow: 0 0 8px #10b981;
+  background: var(--hud-green);
+  box-shadow: 0 0 8px var(--hud-green);
 }
 
 .drag-hint-pill {
   position: absolute;
   top: 8px;
   right: 8px;
-  background: rgba(10, 12, 16, 0.72);
+  background: rgba(10, 12, 16, 0.78);
   color: #f4f4f5;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   letter-spacing: 0.08em;
   padding: 2px 6px;
   border-radius: 2px;
@@ -292,11 +297,11 @@ html, body {
 /* Realistic Stone Pedestal */
 .stone-plinth {
   width: 84%;
-  height: 30px;
-  margin-top: 12px;
-  background: linear-gradient(90deg, #a79e92 0%, #e5ded2 44%, #91877c 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 18px 28px rgba(0, 0, 0, 0.55);
+  height: 26px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #6c645b 0%, #a3998e 44%, #595147 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 16px 26px rgba(0, 0, 0, 0.55);
 }
 
 /* ========================================================
@@ -304,13 +309,13 @@ html, body {
    ======================================================== */
 #capture-dropzone {
   position: fixed;
-  bottom: 34px;
+  bottom: 30px;
   left: 50%;
   transform: translateX(-50%);
   width: min(370px, 84vw);
-  height: 74px;
+  height: 70px;
   border-radius: 999px;
-  background: rgba(12, 14, 20, 0.62);
+  background: rgba(12, 14, 20, 0.72);
   border: 1px dashed rgba(255, 255, 255, 0.38);
   backdrop-filter: blur(12px);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
@@ -320,7 +325,7 @@ html, body {
   gap: 12px;
   color: rgba(255, 255, 255, 0.86);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
   z-index: 25;
   transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
@@ -328,22 +333,22 @@ html, body {
 
 #capture-dropzone.drop-ready {
   border-color: var(--amber);
-  background: rgba(24, 20, 18, 0.78);
+  background: rgba(24, 20, 18, 0.82);
   transform: translateX(-50%) scale(1.04);
 }
 
 #capture-dropzone.drop-hover {
   border-style: solid;
   border-color: var(--hud-green);
-  background: rgba(16, 40, 28, 0.82);
+  background: rgba(16, 40, 28, 0.86);
   color: #ffffff;
   transform: translateX(-50%) scale(1.09);
   box-shadow: 0 0 34px rgba(74, 222, 128, 0.38);
 }
 
 .shutter-ring-icon {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.8);
   display: grid;
@@ -351,8 +356,8 @@ html, body {
 }
 .shutter-ring-icon::after {
   content: "";
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background: var(--amber);
 }
@@ -369,9 +374,9 @@ html, body {
 
 .desk-polaroid {
   position: absolute;
-  width: 146px;
+  width: 140px;
   background: linear-gradient(160deg, #fbf9f4, #ebe5d8);
-  padding: 7px 7px 22px;
+  padding: 6px 6px 20px;
   border-radius: 2px;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 2px 5px rgba(0, 0, 0, 0.3);
   pointer-events: auto;
@@ -385,7 +390,7 @@ html, body {
 }
 .desk-polaroid-img {
   width: 100%;
-  height: 110px;
+  height: 100px;
   background: #14171f;
   overflow: hidden;
   position: relative;
@@ -397,9 +402,9 @@ html, body {
   pointer-events: none;
 }
 .desk-polaroid-label {
-  margin-top: 6px;
+  margin-top: 5px;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   color: #27272a;
   display: flex;
   justify-content: space-between;
@@ -414,7 +419,6 @@ html, body {
   inset: 0;
   pointer-events: none;
   z-index: 40;
-  /* Realistic circular optical lens barrel falloff */
   background: radial-gradient(circle at 50% 50%, transparent 56%, rgba(5, 7, 10, 0.42) 82%, rgba(2, 3, 5, 0.92) 100%);
   box-shadow: inset 0 0 0 12px #07080b;
 }
@@ -430,7 +434,6 @@ html, body {
   letter-spacing: 0.08em;
 }
 
-/* Matte Focusing Screen Crosshairs & Rule of Thirds */
 .vf-optics-frame {
   position: absolute;
   inset: 8% 10%;
@@ -578,7 +581,7 @@ html, body {
   bottom: -115%;
   left: 50%;
   transform: translateX(-50%) rotate(3deg);
-  width: min(468px, 92vw);
+  width: min(480px, 92vw);
   z-index: 82;
   display: flex;
   flex-direction: column;
@@ -595,7 +598,7 @@ html, body {
 .polaroid-print {
   width: 100%;
   background: linear-gradient(168deg, #fcfaf5 0%, #efe9dc 100%);
-  padding: 18px 18px 22px;
+  padding: 16px 16px 20px;
   border-radius: 3px;
   box-shadow:
     0 34px 70px rgba(0, 0, 0, 0.75),
@@ -603,11 +606,12 @@ html, body {
     inset 0 1px 0 #ffffff;
   position: relative;
   z-index: 2;
+  color: #141417;
 }
 
 .polaroid-photo-well {
   width: 100%;
-  height: 224px;
+  height: 200px;
   background: #101218;
   border: 1px solid rgba(0, 0, 0, 0.22);
   box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.65);
@@ -657,34 +661,100 @@ html, body {
 }
 
 /* Polaroid Inner Typography & Controls */
-.print-body { margin-top: 14px; }
+.print-body { margin-top: 12px; }
 .print-body h2 {
   font-family: var(--font-serif);
-  font-size: 1.75rem;
+  font-size: 1.6rem;
   font-weight: 700;
   color: #141417;
   line-height: 1.15;
 }
 .print-body p {
-  font-size: 0.89rem;
-  line-height: 1.52;
+  font-size: 0.85rem;
+  line-height: 1.5;
   color: #3f3f46;
-  margin-top: 6px;
+  margin-top: 5px;
   max-height: 130px;
   overflow-y: auto;
+}
+
+/* Experience Modal Layout */
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.experience-item {
+  background: #f4efe4;
+  border: 1px solid #e2dac7;
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+.experience-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.experience-header h3 {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #141417;
+}
+.experience-header span.company {
+  font-size: 0.8rem;
+  color: #52525b;
+  font-weight: 500;
+}
+.current-badge-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #065f46;
+  white-space: nowrap;
+}
+.pulsing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 rgba(16, 185, 129, 0.4);
+  animation: pulseGreen 1.8s infinite;
+}
+@keyframes pulseGreen {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.experience-desc {
+  font-size: 0.8rem;
+  color: #3f3f46;
+  margin-top: 6px;
+  line-height: 1.45;
 }
 
 .print-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
+  gap: 5px;
+  margin-top: 8px;
 }
 .print-tags span {
   font-family: var(--font-mono);
-  font-size: 0.69rem;
-  padding: 3px 8px;
-  background: #e6dfd0;
+  font-size: 0.66rem;
+  padding: 2px 7px;
+  background: #e2dac7;
   color: #27272a;
   border-radius: 2px;
 }
@@ -694,19 +764,19 @@ html, body {
   justify-content: space-between;
   align-items: center;
   background: #e9e2d3;
-  padding: 6px 10px;
-  margin-top: 10px;
+  padding: 5px 10px;
+  margin-top: 8px;
   border-radius: 2px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
 }
-.archive-tabs { display: flex; gap: 5px; }
+.archive-tabs { display: flex; gap: 4px; }
 .archive-tabs button {
   background: #faf7f0;
   border: 1px solid #c9c0ad;
-  padding: 3px 10px;
+  padding: 2px 8px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   cursor: pointer;
 }
 .archive-tabs button.active, .archive-tabs button:hover {
@@ -734,15 +804,15 @@ html, body {
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
 }
-.arsenal-item img { width: 20px; height: 20px; margin-bottom: 2px; }
+.arsenal-item img { width: 18px; height: 18px; margin-bottom: 2px; }
 
 .contact-rows {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  margin-top: 8px;
+  gap: 6px;
+  margin-top: 6px;
 }
 .contact-btn {
   display: flex;
@@ -750,10 +820,10 @@ html, body {
   align-items: center;
   background: #eee8da;
   border: 1px solid #d5ccb8;
-  padding: 8px 12px;
+  padding: 7px 10px;
   border-radius: 2px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: #141417;
   cursor: pointer;
 }
@@ -763,17 +833,17 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 14px;
-  padding-top: 10px;
+  margin-top: 12px;
+  padding-top: 8px;
   border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 .btn-dark {
   background: #141417;
   color: #faf7f0;
   text-decoration: none;
-  padding: 7px 14px;
+  padding: 6px 12px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   border-radius: 2px;
   cursor: pointer;
 }
@@ -782,9 +852,9 @@ html, body {
   background: transparent;
   border: 1px solid #a1a1aa;
   color: #27272a;
-  padding: 6px 12px;
+  padding: 5px 10px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   border-radius: 2px;
   cursor: pointer;
 }
@@ -808,15 +878,22 @@ html, body {
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-@media (max-width: 840px) {
+@media (max-width: 960px) {
   html, body { cursor: auto; }
   #camera-lens-cursor { display: none; }
   .exhibit-row {
-    grid-template-columns: repeat(2, minmax(135px, 185px));
-    gap: 14px;
+    grid-template-columns: repeat(3, minmax(135px, 175px));
+    gap: 12px;
   }
-  .stone-plinth { height: 14px; margin-top: 6px; }
+  .stone-plinth { height: 12px; margin-top: 5px; }
   #capture-dropzone { height: 58px; bottom: 20px; font-size: 0.66rem; }
+}
+
+@media (max-width: 640px) {
+  .exhibit-row {
+    grid-template-columns: repeat(2, minmax(130px, 160px));
+    gap: 10px;
+  }
 }
 </style>
 </head>
@@ -834,15 +911,33 @@ html, body {
 </div>
 <div class="film-grain" aria-hidden="true"></div>
 
-<!-- Organized 4-Exhibit Row (Click OR Drag into Optical Capture Ring) -->
+<!-- Organized 5-Exhibit Row (Click OR Drag into Optical Capture Ring) -->
 <main class="gallery-stage">
   <header class="exhibit-title">
     <h1>Annika Mae Pasaje</h1>
-    <p>Click or drag any exhibit into the shutter ring to capture &amp; print</p>
+    <p>Frontend Developer @ Ornyx.ai &amp; Web Dev Intern @ TechWave Developers &bull; Click or drag to capture</p>
   </header>
 
   <section class="exhibit-row" aria-label="Portfolio Exhibits">
-    <!-- 01. IDENTITY -->
+    <!-- 01. EXPERIENCE -->
+    <article class="exhibit-card" data-exhibit="experience" tabindex="0" role="button" aria-label="Experience Exhibit">
+      <div class="glass-frame">
+        <span class="drag-hint-pill">DRAG / CLICK</span>
+        <div class="frame-window" style="background:radial-gradient(circle at 50% 35%,#1e293b,#0f172a);display:grid;place-items:center;padding:12px;text-align:center;">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.65rem;color:#e2956b;letter-spacing:0.1em;margin-bottom:4px;">ACTIVE ROLES</div>
+            <div style="font-family:var(--font-serif);font-size:1.15rem;color:#f8f5ef;font-weight:700;">2 Current Positions</div>
+          </div>
+        </div>
+        <div class="frame-caption">
+          <span>01 // <strong>Experience</strong></span>
+          <span class="status-led"></span>
+        </div>
+      </div>
+      <div class="stone-plinth"></div>
+    </article>
+
+    <!-- 02. IDENTITY -->
     <article class="exhibit-card" data-exhibit="about" tabindex="0" role="button" aria-label="Identity Exhibit">
       <div class="glass-frame">
         <span class="drag-hint-pill">DRAG / CLICK</span>
@@ -850,19 +945,19 @@ html, body {
           <img src="./img/profile.jpeg" alt="Annika Mae Pasaje" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%231c2331%22/%3E%3Ctext x=%2250%22 y=%2256%22 font-size=%2224%22 text-anchor=%22middle%22 fill=%22%23e5dfd2%22%3EAMP%3C/text%3E%3C/svg%3E'">
         </div>
         <div class="frame-caption">
-          <span>01 // <strong>Identity</strong></span>
+          <span>02 // <strong>Identity</strong></span>
           <span class="status-led"></span>
         </div>
       </div>
       <div class="stone-plinth"></div>
     </article>
 
-    <!-- 02. SKILLS & STACK -->
+    <!-- 03. SKILLS & STACK -->
     <article class="exhibit-card" data-exhibit="skills" tabindex="0" role="button" aria-label="Skills and Stack Exhibit">
       <div class="glass-frame">
         <span class="drag-hint-pill">DRAG / CLICK</span>
         <div class="frame-window" style="background:radial-gradient(circle at 50% 35%,#283447,#0e131c);display:grid;place-items:center;">
-          <svg viewBox="0 0 80 80" width="60" height="60" fill="none" stroke="#e2956b" stroke-width="1.5">
+          <svg viewBox="0 0 80 80" width="56" height="56" fill="none" stroke="#e2956b" stroke-width="1.5">
             <polygon points="40,10 68,26 68,54 40,70 12,54 12,26"/>
             <circle cx="40" cy="40" r="13" stroke="#f8f5ef"/>
             <line x1="40" y1="10" x2="40" y2="27" stroke="rgba(255,255,255,0.35)"/>
@@ -870,14 +965,14 @@ html, body {
           </svg>
         </div>
         <div class="frame-caption">
-          <span>02 // <strong>Skills &amp; Stack</strong></span>
+          <span>03 // <strong>Skills &amp; Stack</strong></span>
           <span class="status-led"></span>
         </div>
       </div>
       <div class="stone-plinth"></div>
     </article>
 
-    <!-- 03. CONSOLIDATED PROJECTS ARCHIVE -->
+    <!-- 04. CONSOLIDATED PROJECTS ARCHIVE -->
     <article class="exhibit-card" data-exhibit="projects" tabindex="0" role="button" aria-label="Projects Archive Exhibit">
       <div class="glass-frame">
         <span class="drag-hint-pill">DRAG / CLICK</span>
@@ -889,25 +984,25 @@ html, body {
           </div>
         </div>
         <div class="frame-caption">
-          <span>03 // <strong>Projects (3)</strong></span>
+          <span>04 // <strong>Projects (3)</strong></span>
           <span class="status-led"></span>
         </div>
       </div>
       <div class="stone-plinth"></div>
     </article>
 
-    <!-- 04. CONTACT -->
+    <!-- 05. CONTACT -->
     <article class="exhibit-card" data-exhibit="contact" tabindex="0" role="button" aria-label="Contact Exhibit">
       <div class="glass-frame">
         <span class="drag-hint-pill">DRAG / CLICK</span>
         <div class="frame-window" style="background:radial-gradient(circle at 50% 35%,#332724,#131010);display:grid;place-items:center;">
-          <svg viewBox="0 0 80 80" width="56" height="56" fill="none" stroke="#e2956b" stroke-width="1.5">
+          <svg viewBox="0 0 80 80" width="52" height="52" fill="none" stroke="#e2956b" stroke-width="1.5">
             <rect x="14" y="22" width="52" height="36" rx="2"/>
             <polyline points="14,24 40,44 66,24"/>
           </svg>
         </div>
         <div class="frame-caption">
-          <span>04 // <strong>Contact</strong></span>
+          <span>05 // <strong>Contact</strong></span>
           <span class="status-led"></span>
         </div>
       </div>
@@ -931,7 +1026,7 @@ html, body {
   <div class="vf-optics-frame"></div>
   <div class="vf-top">
     <span><i class="rec-indicator"></i>35MM OPTICAL LENS // F/1.4 PRIME</span>
-    <span id="captured-hud">FRAMES PRINTED: 0 / 4</span>
+    <span id="captured-hud">FRAMES PRINTED: 0 / 5</span>
   </div>
   <div class="vf-bottom">
     <span class="meter-scale">-2 • • -1 • • 0 • • +1 • • +2 &nbsp;|&nbsp; ISO 400 &nbsp; 1/500</span>
@@ -972,7 +1067,7 @@ html, body {
 
 <script>
 /* =========================================================
-   PORTFOLIO ARCHIVE DATA (All original content preserved)
+   PORTFOLIO ARCHIVE DATA (All original content & links preserved)
    ========================================================= */
 const PROJECTS = [
   {
@@ -1017,10 +1112,11 @@ const TECH_STACK = [
 ];
 
 const PRINT_THUMBNAILS = {
-  about: { title: "01. Identity", img: "./img/profile.jpeg", color: "#1c2331" },
-  skills: { title: "02. Skills & Stack", img: "", color: "#1d2738" },
-  projects: { title: "03. Projects (3)", img: "./img/court.png", color: "#211f2b" },
-  contact: { title: "04. Contact", img: "", color: "#2b201e" }
+  experience: { title: "01. Experience", img: "", color: "#172033" },
+  about: { title: "02. Identity", img: "./img/profile.jpeg", color: "#1c2331" },
+  skills: { title: "03. Skills & Stack", img: "", color: "#1d2738" },
+  projects: { title: "04. Projects (3)", img: "./img/court.png", color: "#211f2b" },
+  contact: { title: "05. Contact", img: "", color: "#2b201e" }
 };
 
 /* =========================================================
@@ -1176,7 +1272,7 @@ function triggerShutterCapture(type) {
   if (!capturedSet.has(type)) {
     capturedSet.add(type);
     document.querySelector(`[data-exhibit="${type}"]`)?.classList.add('captured');
-    capturedHud.textContent = `FRAMES PRINTED: ${capturedSet.size} / 4`;
+    capturedHud.textContent = `FRAMES PRINTED: ${capturedSet.size} / 5`;
     spawnDraggablePrint(type, capturedSet.size - 1);
   }
 
@@ -1187,8 +1283,8 @@ function spawnDraggablePrint(type, index) {
   const info = PRINT_THUMBNAILS[type];
   const print = document.createElement('div');
   print.className = 'desk-polaroid';
-  const startLeft = 28 + (index * 36);
-  const startTop = window.innerHeight - 220 - (index * 16);
+  const startLeft = 24 + (index * 32);
+  const startTop = window.innerHeight - 210 - (index * 14);
   const rot = (index % 2 === 0 ? -1 : 1) * (4 + index * 2);
 
   print.style.left = `${startLeft}px`;
@@ -1197,7 +1293,7 @@ function spawnDraggablePrint(type, index) {
   print.style.zIndex = ++topZ;
 
   print.innerHTML = `
-    <div class="desk-polaroid-img" style="background:${info.color};display:grid;place-items:center;color:#e2956b;font-family:var(--font-mono);font-size:0.7rem;">
+    <div class="desk-polaroid-img" style="background:${info.color};display:grid;place-items:center;color:#e2956b;font-family:var(--font-mono);font-size:0.68rem;">
       ${info.img ? `<img src="${info.img}" alt="${info.title}" onerror="this.remove()">` : `<span>${info.title}</span>`}
     </div>
     <div class="desk-polaroid-label">
@@ -1274,7 +1370,58 @@ function openInspectModal(type, developAnim) {
 }
 
 function renderInspectBody(type, developAnim) {
-  if (type === 'about') {
+  if (type === 'experience') {
+    inspectContent.innerHTML = `
+      <div class="polaroid-photo-well" style="background:radial-gradient(circle at 50% 35%,#1e293b,#0f172a);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;text-align:center;">
+        <span style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.15em;color:#e2956b;">PROFESSIONAL CAREER</span>
+        <h3 style="font-family:var(--font-serif);font-size:1.8rem;color:#f8f5ef;margin-top:4px;">Current Roles</h3>
+        <div class="emulsion-film" id="emulsion"></div>
+      </div>
+      <div class="print-body">
+        <div class="experience-list">
+          <!-- Role 1 -->
+          <div class="experience-item">
+            <div class="experience-header">
+              <div>
+                <h3>Web Development Intern</h3>
+                <span class="company">TechWave Developers</span>
+              </div>
+              <div class="current-badge-wrapper">
+                <span class="pulsing-dot"></span>
+                <span>Current</span>
+              </div>
+            </div>
+            <p class="experience-desc">Building and documenting full-stack web experiences, shipping responsive interfaces, and collaborating on production client projects.</p>
+            <div class="print-tags">
+              <span>Full-Stack</span><span>Web Dev</span><span>Documentation</span>
+            </div>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="experience-item">
+            <div class="experience-header">
+              <div>
+                <h3>Frontend Developer</h3>
+                <span class="company">Ornyx.ai</span>
+              </div>
+              <div class="current-badge-wrapper">
+                <span class="pulsing-dot"></span>
+                <span>Current</span>
+              </div>
+            </div>
+            <p class="experience-desc">Designing and developing modern, motion-driven UI components and interactive flows using Astro, glassmorphic visuals, and responsive layouts.</p>
+            <div class="print-tags">
+              <span>Astro</span><span>Frontend UI</span><span>Motion</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="print-actions">
+        <span style="font-family:var(--font-mono);font-size:0.7rem;color:#71717a;">ACTIVE &amp; VERIFIED</span>
+        <button class="btn-ghost" onclick="closeInspect()">Pin to Desk</button>
+      </div>
+    `;
+  } else if (type === 'about') {
     inspectContent.innerHTML = `
       <div class="polaroid-photo-well">
         <img src="./img/profile.jpeg" alt="Annika Mae Pasaje" onerror="this.style.display='none'">
@@ -1282,9 +1429,9 @@ function renderInspectBody(type, developAnim) {
       </div>
       <div class="print-body">
         <h2>Annika Mae Pasaje</h2>
-        <p>Cybersecurity enthusiast, Software Developer, UI/UX designer, and Aspiring Application Security Engineer. Member of SPACE Cybersecurity Group Davao and regular CTF participant.</p>
+        <p>Frontend Developer at Ornyx.ai and Web Development Intern at TechWave Developers. Cybersecurity enthusiast, UI/UX designer, and Aspiring Application Security Engineer. Member of SPACE Cybersecurity Group Davao and regular CTF participant.</p>
         <div class="print-tags">
-          <span>Cybersecurity</span><span>Software Dev</span><span>UI/UX Design</span><span>AppSec</span>
+          <span>Frontend UI</span><span>Cybersecurity</span><span>UI/UX Design</span><span>AppSec</span>
         </div>
       </div>
       <div class="print-actions">
@@ -1295,7 +1442,7 @@ function renderInspectBody(type, developAnim) {
   } else if (type === 'skills') {
     const matrix = TECH_STACK.map(t => `
       <div class="arsenal-item">
-        ${t.icon ? `<img src="${t.icon}" alt="${t.name}">` : `<strong style="font-size:0.82rem;margin-bottom:2px;">${t.textIcon}</strong>`}
+        ${t.icon ? `<img src="${t.icon}" alt="${t.name}">` : `<strong style="font-size:0.8rem;margin-bottom:2px;">${t.textIcon}</strong>`}
         <span>${t.name}</span>
       </div>
     `).join('');
@@ -1307,9 +1454,9 @@ function renderInspectBody(type, developAnim) {
       </div>
       <div class="print-body">
         <h2>Skills &amp; Technical Arsenal</h2>
-        <p><strong>Cybersecurity:</strong> Red Teaming, Blue Teaming, Ethical Hacking (SPACE Davao &amp; CTFs).<br>
-        <strong>Web Development:</strong> Responsive, interactive web apps.<br>
-        <strong>UI/UX Design:</strong> 3 years experience in Figma, Canva &amp; Adobe Photoshop.</p>
+        <p><strong>Frontend &amp; Web:</strong> Astro, React, HTML5, CSS3, JavaScript, Full-Stack Development.<br>
+        <strong>Cybersecurity:</strong> Red/Blue Teaming, Ethical Hacking (SPACE Davao &amp; CTFs).<br>
+        <strong>Design &amp; Tools:</strong> Figma, Motion-driven UI, Glassmorphism, Linux, Python.</p>
       </div>
       <div class="print-actions">
         <span style="font-family:var(--font-mono);font-size:0.7rem;color:#71717a;">12 CORE TOOLS</span>
@@ -1346,8 +1493,8 @@ function renderInspectBody(type, developAnim) {
     inspectContent.innerHTML = `
       <div class="polaroid-photo-well" style="display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2a2426,#111013);color:#faf7f0;text-align:center;">
         <div>
-          <span style="font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.15em;color:#e2956b;">DIRECT CHANNELS</span>
-          <h3 style="font-family:var(--font-serif);font-size:2.1rem;margin-top:4px;">Let's Connect</h3>
+          <span style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.15em;color:#e2956b;">DIRECT CHANNELS</span>
+          <h3 style="font-family:var(--font-serif);font-size:2rem;margin-top:4px;">Let's Connect</h3>
         </div>
         <div class="emulsion-film" id="emulsion"></div>
       </div>
