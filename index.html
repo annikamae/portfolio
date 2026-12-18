@@ -3,15 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Annika Mae Pasaje | 35mm Surreal Optical Portfolio</title>
+<title>Annika Mae Pasaje | AnnikaOS Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --paper: #f8f5ef;
-  --paper-edge: #e5dfd2;
-  --ink: #141417;
+  --bg-dark: #0a0b10;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-hover: rgba(255, 255, 255, 0.10);
+  --ink: #f4f4f5;
   --ink-muted: #a1a1aa;
   --amber: #e2956b;
   --hud-green: #4ade80;
@@ -24,1053 +26,1194 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  background: #07080b;
-  color: #f4f4f5;
+  background: var(--bg-dark);
+  color: var(--ink);
   font-family: var(--font-sans);
   user-select: none;
-  cursor: none;
 }
 
 /* ========================================================
-   PHOTOREALISTIC SURREALIST ENVIRONMENT
+   WALLPAPER - ANIMATED MESH GRADIENT
    ======================================================== */
-#surreal-scene {
+#wallpaper {
   position: fixed;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
+  inset: 0;
+  z-index: 0;
   background:
-    radial-gradient(circle at 50% 24%, rgba(255, 224, 194, 0.42) 0%, rgba(196, 132, 108, 0.16) 28%, transparent 60%),
-    linear-gradient(180deg, #0d1321 0%, #1d2d44 28%, #48566d 48%, #c9927a 61%, #d6c5ad 62.5%, #7c6f60 100%);
-  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.35s ease;
-  z-index: 1;
+    radial-gradient(circle at 20% 30%, rgba(255, 150, 100, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(100, 150, 255, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 40% 85%, rgba(150, 100, 255, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 75% 25%, rgba(255, 200, 100, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 10% 60%, rgba(100, 255, 200, 0.08) 0%, transparent 40%);
+  background-size: 300% 300%;
+  animation: mesh-flow 24s ease-in-out infinite;
+  transition: filter 0.3s ease;
 }
 
-/* Realistic volumetric mist & celestial orb */
-.celestial-orb {
+@keyframes mesh-flow {
+  0% { background-position: 0% 0%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+#wallpaper::after {
+  content: "";
   position: absolute;
-  top: 11%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 35%, #fffaf2 0%, #f3cca6 48%, rgba(210, 128, 92, 0.28) 76%, transparent 100%);
-  box-shadow: 0 0 120px rgba(247, 206, 165, 0.48), 0 0 40px rgba(255, 248, 235, 0.5);
-  filter: blur(0.6px);
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.02' fill-rule='evenodd'%3E%3Ccircle cx='20' cy='20' r='1'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.4;
   pointer-events: none;
 }
 
-/* Brutalist floating concrete/marble arch in the mist */
-.surreal-monolith-arch {
-  position: absolute;
-  top: 16%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(920px, 86vw);
-  height: 46.5%;
-  border-top: 22px solid rgba(235, 228, 216, 0.26);
-  border-left: 22px solid rgba(235, 228, 216, 0.2);
-  border-right: 22px solid rgba(180, 170, 155, 0.14);
-  border-radius: 460px 460px 0 0;
-  box-shadow:
-    inset 0 18px 40px rgba(0, 0, 0, 0.35),
-    0 -12px 50px rgba(255, 236, 214, 0.12);
-  pointer-events: none;
-}
-
-/* Realistic reflective stone & perspective floor */
-.surreal-plane {
-  position: absolute;
-  bottom: 0;
+/* ========================================================
+   TOP MENU BAR
+   ======================================================== */
+#top-bar {
+  position: fixed;
+  top: 0;
   left: 0;
   right: 0;
-  height: 37.5%;
-  background:
-    linear-gradient(180deg, rgba(214, 197, 173, 0.85) 0%, rgba(112, 98, 86, 0.55) 38%, rgba(12, 13, 18, 0.92) 100%),
-    repeating-conic-gradient(rgba(255,255,255,0.07) 0% 25%, rgba(0,0,0,0.16) 0% 50%) 50% / 110px 46px;
-  border-top: 1px solid rgba(255, 245, 232, 0.42);
-  box-shadow: inset 0 36px 70px rgba(0, 0, 0, 0.38);
-  pointer-events: none;
-}
-
-/* Subtle 35mm Photographic Film Grain */
-.film-grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 42;
-  opacity: 0.085;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* ========================================================
-   ORGANIZED GALLERY STAGE + DRAG-AND-DROP CAPTURE ZONE
-   ======================================================== */
-.gallery-stage {
-  position: relative;
-  z-index: 12;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 36px 4vw 125px;
-  overflow-y: auto;
-}
-
-.exhibit-title {
-  text-align: center;
-  color: #f8f4ec;
-  margin-bottom: 22px;
-  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
-}
-.exhibit-title h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.4vw, 3rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-.exhibit-title p {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: rgba(248, 244, 236, 0.8);
-  margin-top: 5px;
-}
-
-/* Clean 5-Column Organized Monolith Row (Expanded for Experience) */
-.exhibit-row {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(150px, 205px));
-  gap: clamp(14px, 2vw, 24px);
-  width: 100%;
-  max-width: 1160px;
-  justify-content: center;
-  align-items: end;
-}
-
-.exhibit-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  touch-action: none;
-  cursor: none;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s;
-}
-
-.exhibit-card:hover {
-  transform: translateY(-10px);
-}
-
-.exhibit-card.is-dragging {
-  z-index: 80;
-  transition: none;
-  filter: drop-shadow(0 30px 42px rgba(0, 0, 0, 0.65));
-}
-
-/* Dark-Mode Glassmorphic Acrylic Frames */
-.glass-frame {
-  width: 100%;
-  aspect-ratio: 4 / 4.4;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-radius: 6px;
-  padding: 10px;
-  box-shadow:
-    0 24px 44px rgba(0, 0, 0, 0.52),
-    0 4px 12px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.exhibit-card:hover .glass-frame {
-  border-color: rgba(226, 149, 107, 0.45);
-  box-shadow:
-    0 28px 52px rgba(0, 0, 0, 0.6),
-    0 0 20px rgba(226, 149, 107, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.frame-window {
-  width: 100%;
-  height: 74%;
-  background: rgba(12, 14, 20, 0.75);
-  border-radius: 4px;
-  overflow: hidden;
-  position: relative;
-  box-shadow: inset 0 3px 12px rgba(0,0,0,0.65);
-}
-
-.frame-window img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: contrast(1.06) saturate(0.95);
-  pointer-events: none;
-  transition: transform 0.55s ease;
-}
-.exhibit-card:hover .frame-window img {
-  transform: scale(1.06);
-}
-
-/* Realistic Miniature Stacked Prints for Projects */
-.archive-stack-visual {
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at 50% 40%, #2b3242, #11131a);
-  position: relative;
-  display: grid;
-  place-items: center;
-}
-.mini-print {
-  position: absolute;
-  width: 68%;
-  height: 76%;
-  background: #f5f1e8;
-  padding: 4px 4px 13px;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
-  transition: transform 0.35s ease;
-}
-.mini-print img { width: 100%; height: 100%; object-fit: cover; }
-.mini-print:nth-child(1) { transform: rotate(-11deg) translate(-12px, 3px); }
-.mini-print:nth-child(2) { transform: rotate(9deg) translate(12px, -2px); }
-.mini-print:nth-child(3) { transform: rotate(-1deg); z-index: 2; }
-.exhibit-card:hover .mini-print:nth-child(1) { transform: rotate(-16deg) translate(-18px, 0); }
-.exhibit-card:hover .mini-print:nth-child(2) { transform: rotate(15deg) translate(18px, -4px); }
-
-.frame-caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--ink-muted);
-}
-.frame-caption strong {
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #f4f4f5;
-}
-.status-led {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #71717a;
-  transition: all 0.3s;
-}
-.exhibit-card.captured .status-led {
-  background: var(--hud-green);
-  box-shadow: 0 0 8px var(--hud-green);
-}
-
-.drag-hint-pill {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  background: rgba(10, 12, 16, 0.78);
-  color: #f4f4f5;
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  padding: 2px 6px;
-  border-radius: 2px;
-  backdrop-filter: blur(4px);
-  z-index: 3;
-}
-
-/* Realistic Stone Pedestal */
-.stone-plinth {
-  width: 84%;
-  height: 26px;
-  margin-top: 10px;
-  background: linear-gradient(90deg, #6c645b 0%, #a3998e 44%, #595147 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 16px 26px rgba(0, 0, 0, 0.55);
-}
-
-/* ========================================================
-   DRAG-AND-DROP OPTICAL CAPTURE RING (DROPZONE)
-   ======================================================== */
-#capture-dropzone {
-  position: fixed;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(370px, 84vw);
-  height: 70px;
-  border-radius: 999px;
-  background: rgba(12, 14, 20, 0.72);
-  border: 1px dashed rgba(255, 255, 255, 0.38);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  color: rgba(255, 255, 255, 0.86);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  z-index: 25;
-  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-#capture-dropzone.drop-ready {
-  border-color: var(--amber);
-  background: rgba(24, 20, 18, 0.82);
-  transform: translateX(-50%) scale(1.04);
-}
-
-#capture-dropzone.drop-hover {
-  border-style: solid;
-  border-color: var(--hud-green);
-  background: rgba(16, 40, 28, 0.86);
-  color: #ffffff;
-  transform: translateX(-50%) scale(1.09);
-  box-shadow: 0 0 34px rgba(74, 222, 128, 0.38);
-}
-
-.shutter-ring-icon {
-  width: 28px;
   height: 28px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.8);
-  display: grid;
-  place-items: center;
-}
-.shutter-ring-icon::after {
-  content: "";
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--amber);
-}
-
-/* ========================================================
-   DRAGGABLE PRINTED POLAROIDS ON THE LIGHTBOX DESK
-   ======================================================== */
-#printed-desk {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 22;
-}
-
-.desk-polaroid {
-  position: absolute;
-  width: 140px;
-  background: linear-gradient(160deg, #fbf9f4, #ebe5d8);
-  padding: 6px 6px 20px;
-  border-radius: 2px;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 2px 5px rgba(0, 0, 0, 0.3);
-  pointer-events: auto;
-  touch-action: none;
-  cursor: none;
-  transition: box-shadow 0.2s, transform 0.15s ease-out;
-}
-.desk-polaroid.dragging-print {
-  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.72);
-  transition: none;
-}
-.desk-polaroid-img {
-  width: 100%;
-  height: 100px;
-  background: #14171f;
-  overflow: hidden;
-  position: relative;
-}
-.desk-polaroid-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-}
-.desk-polaroid-label {
-  margin-top: 5px;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  color: #27272a;
+  background: rgba(10, 11, 16, 0.72);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   display: flex;
-  justify-content: space-between;
   align-items: center;
-}
-
-/* ========================================================
-   THROUGH-THE-LENS FULLSCREEN CAMERA VIEWFINDER
-   ======================================================== */
-.optical-vignette {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-  background: radial-gradient(circle at 50% 50%, transparent 56%, rgba(5, 7, 10, 0.42) 82%, rgba(2, 3, 5, 0.92) 100%);
-  box-shadow: inset 0 0 0 12px #07080b;
-}
-
-.viewfinder-hud {
-  position: fixed;
-  inset: 22px;
-  pointer-events: none;
-  z-index: 41;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 100;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.82);
-  letter-spacing: 0.08em;
 }
 
-.vf-optics-frame {
-  position: absolute;
-  inset: 8% 10%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-.vf-optics-frame::before {
-  content: "";
-  position: absolute;
-  top: 0; bottom: 0; left: 33.33%; right: 33.33%;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-}
-.vf-optics-frame::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; top: 33.33%; bottom: 33.33%;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.vf-top {
-  position: absolute;
-  top: 6px; left: 16px; right: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.vf-bottom {
-  position: absolute;
-  bottom: 6px; left: 16px; right: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.meter-scale {
+#top-bar-left {
   display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.66rem;
-  opacity: 0.85;
-}
-.rec-indicator {
-  display: inline-block;
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--hud-red);
-  box-shadow: 0 0 8px var(--hud-red);
-  margin-right: 7px;
-  animation: blinkRec 1.5s infinite;
-}
-@keyframes blinkRec { 50% { opacity: 0.25; } }
-
-/* Mechanical Shutter Aperture Iris Animation */
-#aperture-iris {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 95;
-  background: #050608;
-  clip-path: circle(100% at 50% 50%);
-  opacity: 0;
-  transition: clip-path 0.14s ease-in, opacity 0.14s ease-in;
-}
-#aperture-iris.snap-shut {
-  opacity: 1;
-  clip-path: circle(0% at 50% 50%);
+  gap: 14px;
 }
 
-#camera-flash {
-  position: fixed;
-  inset: 0;
-  background: #fffdf8;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 96;
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-}
-#camera-flash.strobe {
-  opacity: 0.96;
-  transition: none;
-}
-
-/* ========================================================
-   REALISTIC CAMERA LENS CURSOR (FOLLOWS POINTER)
-   ======================================================== */
-#camera-lens-cursor {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  width: 118px;
-  height: 118px;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 98;
-  transition: width 0.2s ease, height 0.2s ease;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
-}
-
-#camera-lens-cursor.focus-locked {
-  width: 132px;
-  height: 132px;
-}
-
-#camera-lens-cursor.dragging-mode {
-  width: 92px;
-  height: 92px;
-}
-
-.cursor-telemetry {
-  position: absolute;
-  bottom: -20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(8, 10, 14, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  padding: 2px 7px;
-  border-radius: 2px;
-  white-space: nowrap;
-}
-
-/* ========================================================
-   REALISTIC POLAROID INSPECTION MODAL (CLOSE-UP)
-   ======================================================== */
-#inspect-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(7, 9, 14, 0.76);
-  backdrop-filter: blur(8px);
-  z-index: 70;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.32s ease;
-}
-#inspect-backdrop.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-#polaroid-inspect-rig {
-  position: fixed;
-  bottom: -115%;
-  left: 50%;
-  transform: translateX(-50%) rotate(3deg);
-  width: min(480px, 92vw);
-  z-index: 82;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: bottom 0.65s cubic-bezier(0.19, 1, 0.22, 1), transform 0.65s cubic-bezier(0.19, 1, 0.22, 1);
-  pointer-events: none;
-}
-#polaroid-inspect-rig.risen {
-  bottom: 24px;
-  transform: translateX(-50%) rotate(-0.6deg);
-  pointer-events: auto;
-}
-
-.polaroid-print {
-  width: 100%;
-  background: linear-gradient(168deg, #fcfaf5 0%, #efe9dc 100%);
-  padding: 16px 16px 20px;
-  border-radius: 3px;
-  box-shadow:
-    0 34px 70px rgba(0, 0, 0, 0.75),
-    0 4px 12px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 #ffffff;
-  position: relative;
-  z-index: 2;
-  color: #141417;
-}
-
-.polaroid-photo-well {
-  width: 100%;
-  height: 200px;
-  background: #101218;
-  border: 1px solid rgba(0, 0, 0, 0.22);
-  box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.65);
-  position: relative;
-  overflow: hidden;
-}
-.polaroid-photo-well img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-/* Glossy photo sheen */
-.polaroid-photo-well::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 44%, transparent 45%);
-  pointer-events: none;
-  z-index: 4;
-}
-
-.emulsion-film {
-  position: absolute;
-  inset: 0;
-  background: #14171f;
-  opacity: 1;
-  transition: opacity 1.45s ease-in-out;
-  z-index: 3;
-  pointer-events: none;
-}
-.emulsion-film.developed {
-  opacity: 0;
-}
-
-/* Realistic darkroom gloved thumb/grip shadow at bottom of print */
-.photographer-grip {
-  width: 240px;
-  height: 54px;
-  margin-top: -16px;
-  border-radius: 36px 36px 14px 14px;
-  background: radial-gradient(ellipse at 50% 20%, #2a2b31 0%, #141519 65%, #090a0d 100%);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.7), inset 0 2px 6px rgba(255, 255, 255, 0.12);
-  position: relative;
-  z-index: 4;
-  pointer-events: none;
-}
-
-/* Polaroid Inner Typography & Controls */
-.print-body { margin-top: 12px; }
-.print-body h2 {
+#os-name {
   font-family: var(--font-serif);
-  font-size: 1.6rem;
   font-weight: 700;
-  color: #141417;
-  line-height: 1.15;
-}
-.print-body p {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: #3f3f46;
-  margin-top: 5px;
-  max-height: 130px;
-  overflow-y: auto;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
 }
 
-/* Experience Modal Layout */
-.experience-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-height: 240px;
-  overflow-y: auto;
-  padding-right: 4px;
+#os-divider {
+  width: 1px;
+  height: 12px;
+  background: var(--glass-border);
 }
-.experience-item {
-  background: #f4efe4;
-  border: 1px solid #e2dac7;
-  border-radius: 4px;
-  padding: 10px 12px;
-}
-.experience-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-}
-.experience-header h3 {
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: #141417;
-}
-.experience-header span.company {
-  font-size: 0.8rem;
-  color: #52525b;
-  font-weight: 500;
-}
-.current-badge-wrapper {
+
+#appsec-badge {
   display: flex;
   align-items: center;
-  gap: 5px;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  padding: 2px 7px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  color: #065f46;
-  white-space: nowrap;
+  gap: 6px;
+  background: rgba(16, 185, 129, 0.10);
+  border: 1px solid rgba(16, 185, 129, 0.30);
+  color: var(--hud-green);
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-size: 0.68rem;
 }
-.pulsing-dot {
+
+#appsec-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 0 rgba(16, 185, 129, 0.4);
+  background: var(--hud-green);
+  box-shadow: 0 0 8px var(--hud-green);
   animation: pulseGreen 1.8s infinite;
 }
-@keyframes pulseGreen {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
-  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-}
 
-.experience-desc {
-  font-size: 0.8rem;
-  color: #3f3f46;
-  margin-top: 6px;
-  line-height: 1.45;
-}
-
-.print-tags {
+#top-bar-right {
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 8px;
-}
-.print-tags span {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  padding: 2px 7px;
-  background: #e2dac7;
-  color: #27272a;
-  border-radius: 2px;
-}
-
-.archive-bar {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  background: #e9e2d3;
-  padding: 5px 10px;
-  margin-top: 8px;
-  border-radius: 2px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-}
-.archive-tabs { display: flex; gap: 4px; }
-.archive-tabs button {
-  background: #faf7f0;
-  border: 1px solid #c9c0ad;
-  padding: 2px 8px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  cursor: pointer;
-}
-.archive-tabs button.active, .archive-tabs button:hover {
-  background: #141417;
-  color: #ffffff;
-  border-color: #141417;
+  gap: 18px;
 }
 
-.arsenal-matrix {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  padding: 12px;
-  height: 100%;
-  background: #f2ede2;
-  align-content: center;
+#clock {
+  font-variant-numeric: tabular-nums;
 }
-.arsenal-item {
-  background: #ffffff;
-  border: 1px solid #ddd5c5;
-  border-radius: 2px;
-  padding: 4px;
+
+/* ========================================================
+   DESKTOP
+   ======================================================== */
+#desktop {
+  position: fixed;
+  inset: 28px 0 68px 0;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  padding: 40px;
+  gap: 34px;
+  overflow: hidden;
 }
-.arsenal-item img { width: 18px; height: 18px; margin-bottom: 2px; }
 
+.desktop-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.desktop-header h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f8f4ec;
+  text-shadow: 0 8px 32px rgba(0,0,0,0.6);
+}
+
+.desktop-header p {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(248, 244, 236, 0.7);
+  margin-top: 6px;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 110px);
+  gap: 34px;
+  justify-content: center;
+  align-items: start;
+}
+
+.app-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: default;
+  transition: transform 0.2s ease;
+}
+
+.app-icon:hover {
+  transform: translateY(-4px);
+}
+
+.app-icon .icon-well {
+  width: 88px;
+  height: 88px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.12);
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+
+.app-icon:hover .icon-well {
+  border-color: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.10);
+  transform: scale(1.03);
+}
+
+.app-icon svg {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+}
+
+.app-icon .icon-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* ========================================================
+   DOCK / TASKBAR
+   ======================================================== */
+#dock {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 64px;
+  padding: 8px 16px;
+  background: rgba(10, 11, 16, 0.78);
+  border: 1px solid var(--glass-border);
+  border-radius: 34px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 24px 48px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  z-index: 90;
+}
+
+.dock-item {
+  width: 52px;
+  height: 52px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+}
+
+.dock-item:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.25);
+  transform: translateY(-6px) scale(1.12);
+}
+
+.dock-item:active {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.dock-item svg, .dock-item img {
+  width: 26px;
+  height: 26px;
+}
+
+.dock-item.active-window {
+  border-color: var(--hud-green);
+  background: rgba(16, 185, 129, 0.15);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+}
+
+.dock-label {
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.dock-item:hover .dock-label {
+  opacity: 1;
+}
+
+/* ========================================================
+   WINDOWS - BASE
+   ======================================================== */
+.window {
+  position: absolute;
+  width: 520px;
+  min-height: 340px;
+  background: rgba(20, 22, 28, 0.82);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 40px 80px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(255,255,255,0.10);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transform: translate(-50%, -50%) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.18s ease;
+}
+
+.window.open {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.window.minimized {
+  display: none !important;
+}
+
+.window-titlebar {
+  height: 34px;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid var(--glass-border);
+  border-top-left-radius: 13px;
+  border-top-right-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  cursor: default;
+  -webkit-app-region: drag;
+}
+
+.window-titlebar.drag-handle {
+  cursor: move;
+}
+
+.window-controls {
+  display: flex;
+  gap: 10px;
+  -webkit-app-region: no-drag;
+}
+
+.traffic-light {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.traffic-light.close { background: #ff5f56; box-shadow: 0 0 0 1px rgba(0,0,0,0.2); }
+.traffic-light.minimize { background: #ffbd2e; box-shadow: 0 0 0 1px rgba(0,0,0,0.2); }
+.traffic-light.maximize { background: #28c840; box-shadow: 0 0 0 1px rgba(0,0,0,0.2); }
+
+.traffic-light:active { transform: scale(0.85); }
+
+.window-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  font-family: var(--font-sans);
+}
+
+.window-header {
+  margin-bottom: 20px;
+}
+
+.window-header h2 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #f8f4ec;
+}
+
+.window-header p {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-top: 6px;
+  letter-spacing: 0.08em;
+}
+
+/* Make windows draggable */
+.window.is-dragging .window-titlebar { cursor: grabbing; }
+
+/* ========================================================
+   IDENTITY APP CONTENT
+   ======================================================== */
+.identity-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border: 3px solid rgba(255,255,255,0.12);
+  box-shadow: 0 24px 48px rgba(0,0,0,0.6);
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.identity-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.identity-avatar .avatar-fallback {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 700;
+  color: #e2956b;
+}
+
+.identity-name {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f8f4ec;
+  margin-bottom: 6px;
+}
+
+.identity-sub {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 24px;
+}
+
+.identity-bio {
+  max-width: 420px;
+  margin: 0 auto 24px;
+  line-height: 1.6;
+  color: #d4d4d8;
+  font-size: 0.88rem;
+}
+
+.identity-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.identity-tags span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  color: var(--ink-muted);
+}
+
+/* ========================================================
+   ARSENAL APP CONTENT (Skills + Stack)
+   ======================================================== */
+.arsenal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.arsenal-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.arsenal-item:hover {
+  border-color: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08);
+}
+
+.arsenal-item img {
+  width: 26px;
+  height: 26px;
+}
+
+.arsenal-item span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--ink-muted);
+  line-height: 1.2;
+}
+
+/* ========================================================
+   PROJECTS APP CONTENT (Finder-style)
+   ======================================================== */
+.finder-window {
+  display: flex;
+  height: 100%;
+}
+
+.finder-sidebar {
+  width: 160px;
+  background: rgba(10, 11, 16, 0.6);
+  border-right: 1px solid var(--glass-border);
+  border-radius: 0 0 0 10px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-item {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.sidebar-item:hover {
+  background: rgba(255,255,255,0.06);
+  color: var(--ink);
+}
+
+.sidebar-item.active {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--hud-green);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.finder-main {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.finder-main > h2 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #f8f4ec;
+}
+
+.project-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  transition: all 0.2s ease;
+}
+
+.project-card:hover {
+  border-color: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.06);
+}
+
+.project-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f8f4ec;
+  margin-bottom: 6px;
+}
+
+.project-card p {
+  font-size: 0.82rem;
+  color: #d4d4d8;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.project-tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.project-tags span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  padding: 3px 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  color: var(--ink-muted);
+}
+
+.project-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--amber);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.project-link:hover {
+  color: #f0b988;
+  border-bottom-color: var(--amber);
+}
+
+/* ========================================================
+   CONTACT APP CONTENT
+   ======================================================== */
 .contact-rows {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 6px;
+  gap: 10px;
+  margin-top: 16px;
 }
+
 .contact-btn {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #eee8da;
-  border: 1px solid #d5ccb8;
-  padding: 7px 10px;
-  border-radius: 2px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 10px 14px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: #141417;
+  font-size: 0.76rem;
+  color: var(--ink);
   cursor: pointer;
+  transition: all 0.2s ease;
 }
-.contact-btn:hover { background: #e3dac7; }
 
-.print-actions {
+.contact-btn:hover {
+  background: rgba(255,255,255,0.09);
+  border-color: rgba(255,255,255,0.2);
+}
+
+.contact-btn span { color: var(--ink-muted); }
+.contact-btn strong { font-weight: 500; color: #f8f4ec; }
+
+/* ========================================================
+   EXPERIENCE APP CONTENT
+   ======================================================== */
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.experience-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  transition: all 0.2s ease;
+}
+
+.experience-item:hover {
+  border-color: rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+}
+
+.experience-header {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.experience-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f8f4ec;
+}
+
+.experience-header .company {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.current-badge-wrapper {
+  display: flex;
   align-items: center;
-  margin-top: 12px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
-}
-.btn-dark {
-  background: #141417;
-  color: #faf7f0;
-  text-decoration: none;
-  padding: 6px 12px;
+  gap: 6px;
+  background: rgba(16, 185, 129, 0.10);
+  border: 1px solid rgba(16, 185, 129, 0.30);
+  padding: 3px 9px;
+  border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  border-radius: 2px;
-  cursor: pointer;
+  font-size: 0.64rem;
+  color: #065f46;
+  white-space: nowrap;
 }
-.btn-dark:hover { background: #c46a45; }
-.btn-ghost {
+
+.pulsing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hud-green);
+  box-shadow: 0 0 0 rgba(16, 185, 129, 0.4);
+  animation: pulseGreen 1.8s infinite;
+}
+
+.experience-desc {
+  font-size: 0.84rem;
+  color: #d4d4d8;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+
+.experience-tags {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.experience-tags span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 3px 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  color: var(--ink-muted);
+}
+
+/* ========================================================
+   TERMINAL APP CONTENT
+   ======================================================== */
+.terminal-screen {
+  flex: 1;
+  background: #0a0a0f;
+  border: 1px solid var(--glass-border);
+  border-radius: 0 0 10px 10px;
+  padding: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #00ff41;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+
+.terminal-line {
+  margin-bottom: 6px;
+  white-space: pre-wrap;
+}
+
+.terminal-prompt {
+  color: var(--amber);
+  margin-right: 8px;
+}
+
+.terminal-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.terminal-input-wrap .terminal-prompt {
+  flex-shrink: 0;
+}
+
+#terminal-input {
+  flex: 1;
   background: transparent;
-  border: 1px solid #a1a1aa;
-  color: #27272a;
-  padding: 5px 10px;
+  border: none;
+  color: #00ff41;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  border-radius: 2px;
-  cursor: pointer;
+  font-size: 0.8rem;
+  outline: none;
 }
-.btn-ghost:hover { background: #e4e4e7; }
+
+.terminal-output {
+  color: #d4d4d8;
+}
+
+/* ========================================================
+   RESPONSIVE
+   ======================================================== */
+@media (max-width: 900px) {
+  .app-grid {
+    grid-template-columns: repeat(3, 96px);
+    gap: 26px;
+  }
+  .window {
+    width: 92vw;
+    left: 50% !important;
+    top: 50% !important;
+    min-height: 60vh;
+  }
+  .finder-sidebar { width: 140px; }
+  #desktop { padding: 24px; gap: 20px; }
+  .dock-item { width: 44px; height: 44px; }
+}
+
+@media (max-width: 600px) {
+  .app-grid { grid-template-columns: repeat(2, 90px); gap: 20px; }
+  .app-icon .icon-well { width: 76px; height: 76px; }
+  .window-content { padding: 16px; }
+  .finder-sidebar { width: 120px; padding: 12px 8px; }
+}
+
+/* ========================================================
+   ANIMATIONS
+   ======================================================== */
+@keyframes pulseGreen {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.window.open .window-content {
+  animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
 
 .toast {
   position: fixed;
-  top: 54px;
+  bottom: 90px;
   left: 50%;
-  transform: translate(-50%, -18px);
-  background: #141417;
-  color: #faf7f0;
+  transform: translateX(-50%);
+  background: rgba(10, 11, 16, 0.9);
+  border: 1px solid var(--glass-border);
+  color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  padding: 7px 16px;
-  border-radius: 2px;
+  font-size: 0.72rem;
+  padding: 8px 16px;
+  border-radius: 6px;
+  backdrop-filter: blur(12px);
   opacity: 0;
   pointer-events: none;
-  z-index: 120;
-  transition: all 0.25s ease;
+  z-index: 200;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(-10px); }
 
-@media (max-width: 960px) {
-  html, body { cursor: auto; }
-  #camera-lens-cursor { display: none; }
-  .exhibit-row {
-    grid-template-columns: repeat(3, minmax(135px, 175px));
-    gap: 12px;
-  }
-  .stone-plinth { height: 12px; margin-top: 5px; }
-  #capture-dropzone { height: 58px; bottom: 20px; font-size: 0.66rem; }
-}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
 
-@media (max-width: 640px) {
-  .exhibit-row {
-    grid-template-columns: repeat(2, minmax(130px, 160px));
-    gap: 10px;
-  }
+/* No custom cursor on mobile for performance */
+@media (hover: none) and (pointer: coarse) {
+  body { cursor: auto; }
 }
 </style>
 </head>
 <body>
 
-<div id="aperture-iris" aria-hidden="true"></div>
-<div id="camera-flash" aria-hidden="true"></div>
-<div class="toast" id="toast" role="status">Copied</div>
+<!-- Wallpaper -->
+<div id="wallpaper"></div>
 
-<!-- Photorealistic Surrealist Backdrop -->
-<div id="surreal-scene" aria-hidden="true">
-  <div class="celestial-orb"></div>
-  <div class="surreal-monolith-arch"></div>
-  <div class="surreal-plane"></div>
+<!-- Top Menu Bar -->
+<div id="top-bar">
+  <div id="top-bar-left">
+    <div id="os-name">AnnikaOS</div>
+    <div id="os-divider"></div>
+    <div id="appsec-badge">
+      <div id="appsec-dot" class="pulsing-dot"></div>
+      <span>AppSec Mode: Active</span>
+    </div>
+  </div>
+  <div id="top-bar-right">
+    <div id="clock">--:--:--</div>
+    <span id="battery">● 100%</span>
+  </div>
 </div>
-<div class="film-grain" aria-hidden="true"></div>
 
-<!-- Organized 5-Exhibit Row (Click OR Drag into Optical Capture Ring) -->
-<main class="gallery-stage">
-  <header class="exhibit-title">
+<!-- Desktop -->
+<div id="desktop">
+  <div class="desktop-header">
     <h1>Annika Mae Pasaje</h1>
-    <p>Frontend Developer @ Ornyx.ai &amp; Web Dev Intern @ TechWave Developers &bull; Click or drag to capture</p>
-  </header>
+    <p>Frontend Developer @ Ornyx.ai &bull; Web Dev Intern @ TechWave Developers</p>
+  </div>
 
-  <section class="exhibit-row" aria-label="Portfolio Exhibits">
-    <!-- 01. EXPERIENCE -->
-    <article class="exhibit-card" data-exhibit="experience" tabindex="0" role="button" aria-label="Experience Exhibit">
-      <div class="glass-frame">
-        <span class="drag-hint-pill">DRAG / CLICK</span>
-        <div class="frame-window" style="background:radial-gradient(circle at 50% 35%,#1e293b,#0f172a);display:grid;place-items:center;padding:12px;text-align:center;">
+  <div class="app-grid">
+    <!-- Identity.app -->
+    <div class="app-icon" data-app="identity" title="Identity.app">
+      <div class="icon-well">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#e2956b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="32" cy="24" r="10"/>
+          <path d="M22 44s10-6 10-6 10 6 10 6"/>
+        </svg>
+      </div>
+      <div class="icon-label">Identity.app</div>
+    </div>
+
+    <!-- Arsenal.app -->
+    <div class="app-icon" data-app="arsenal" title="Arsenal.app">
+      <div class="icon-well">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="32,8 56,24 56,48 32,64 8,48 8,24"/>
+          <circle cx="32" cy="32" r="8" stroke="#f8f4ec"/>
+        </svg>
+      </div>
+      <div class="icon-label">Arsenal.app</div>
+    </div>
+
+    <!-- Projects.app -->
+    <div class="app-icon" data-app="projects" title="Projects.app">
+      <div class="icon-well">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#e2956b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="10" y="14" width="44" height="36" rx="4"/>
+          <line x1="16" y1="22" x2="48" y2="22"/>
+          <line x1="16" y1="30" x2="32" y2="30"/>
+          <line x1="16" y1="38" x2="40" y2="38"/>
+        </svg>
+      </div>
+      <div class="icon-label">Projects.app</div>
+    </div>
+
+    <!-- Contact.app -->
+    <div class="app-icon" data-app="contact" title="Contact.app">
+      <div class="icon-well">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#e2956b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 18s6-4 12-4 12 4 12 4"/>
+          <path d="M8 30s6-4 12-4 12 4 12 4"/>
+          <path d="M20 42c0-4 4-8 12-8s12 4 12 8"/>
+        </svg>
+      </div>
+      <div class="icon-label">Contact.app</div>
+    </div>
+
+    <!-- Experience.app -->
+    <div class="app-icon" data-app="experience" title="Experience.app">
+      <div class="icon-well">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="10" y="16" width="44" height="32" rx="4"/>
+          <line x1="16" y1="24" x2="48" y2="24"/>
+          <line x1="16" y1="34" x2="40" y2="34"/>
+          <line x1="16" y1="44" x2="32" y2="44"/>
+        </svg>
+      </div>
+      <div class="icon-label">Experience.app</div>
+    </div>
+  </div>
+</div>
+
+<!-- Dock -->
+<div id="dock">
+  <div class="dock-item" data-app="terminal" title="Terminal">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#00ff41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 20h44v30H10z"/>
+      <line x1="10" y1="14" x2="20" y2="14"/>
+      <line x1="44" y1="14" x2="54" y2="14"/>
+    </svg>
+    <div class="dock-label">Terminal</div>
+  </div>
+  <div class="dock-item active-window" data-app="finder" title="Desktop">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#f8f4ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 20h48v36H8z"/>
+      <line x1="8" y1="14" x2="16" y2="14"/>
+    </svg>
+    <div class="dock-label">Desktop</div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">Action completed</div>
+
+<!-- ========================================================
+     WINDOWS
+     ======================================================== -->
+
+<!-- Identity Window -->
+<div class="window" id="window-identity" style="left: 25%; top: 35%;">
+  <div class="window-titlebar drag-handle" data-window="identity">
+    <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">Identity.app</span>
+    <div class="window-controls">
+      <div class="traffic-light close" data-action="close" data-window="identity"></div>
+      <div class="traffic-light minimize" data-action="minimize" data-window="identity"></div>
+      <div class="traffic-light maximize" data-action="maximize" data-window="identity"></div>
+    </div>
+  </div>
+  <div class="window-content">
+    <div class="identity-avatar">
+      <img src="./img/profile.jpeg" alt="Annika Mae Pasaje" onerror="this.style.display='none';this.parentElement.querySelector('.avatar-fallback').style.display='grid';">
+      <div class="avatar-fallback" style="display:none;">AMP</div>
+    </div>
+    <div class="identity-name">Annika Mae Pasaje</div>
+    <div class="identity-sub">Frontend Developer &bull; Web Dev Intern &bull; AppSec Enthusiast</div>
+    <div class="identity-bio">
+      Frontend Developer at <strong>Ornyx.ai</strong> designing motion-driven UI components with Astro and glassmorphic visuals. Web Development Intern at <strong>TechWave Developers</strong> building full-stack web experiences and shipping responsive interfaces. Cybersecurity enthusiast, UI/UX designer, and Aspiring Application Security Engineer. Member of SPACE Cybersecurity Group Davao and regular CTF participant.
+    </div>
+    <div class="identity-tags">
+      <span>Frontend UI</span><span>Astro</span><span>Full-Stack</span><span>Cybersecurity</span><span>UI/UX Design</span><span>AppSec</span>
+    </div>
+  </div>
+</div>
+
+<!-- Arsenal Window -->
+<div class="window" id="window-arsenal" style="left: 45%; top: 30%;">
+  <div class="window-titlebar drag-handle" data-window="arsenal">
+    <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">Arsenal.app</span>
+    <div class="window-controls">
+      <div class="traffic-light close" data-action="close" data-window="arsenal"></div>
+      <div class="traffic-light minimize" data-action="minimize" data-window="arsenal"></div>
+      <div class="traffic-light maximize" data-action="maximize" data-window="arsenal"></div>
+    </div>
+  </div>
+  <div class="window-content">
+    <div class="window-header">
+      <h2>Technical Arsenal</h2>
+      <p>12 CORE TOOLS &bull; FRONTEND &bull; CYBERSECURITY</p>
+    </div>
+    <div class="arsenal-grid" id="arsenal-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- Projects Window -->
+<div class="window" id="window-projects" style="left: 65%; top: 38%;">
+  <div class="window-titlebar drag-handle" data-window="projects">
+    <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">Projects.app</span>
+    <div class="window-controls">
+      <div class="traffic-light close" data-action="close" data-window="projects"></div>
+      <div class="traffic-light minimize" data-action="minimize" data-window="projects"></div>
+      <div class="traffic-light maximize" data-action="maximize" data-window="projects"></div>
+    </div>
+  </div>
+  <div class="window-content finder-window">
+    <div class="finder-sidebar">
+      <div class="sidebar-item active" data-project="court">Court</div>
+      <div class="sidebar-item" data-project="buddybot">BuddyBot</div>
+      <div class="sidebar-item" data-project="vital">VITAL</div>
+    </div>
+    <div class="finder-main">
+      <div id="finder-project-content">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Window -->
+<div class="window" id="window-contact" style="left: 35%; top: 45%;">
+  <div class="window-titlebar drag-handle" data-window="contact">
+    <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">Contact.app</span>
+    <div class="window-controls">
+      <div class="traffic-light close" data-action="close" data-window="contact"></div>
+      <div class="traffic-light minimize" data-action="minimize" data-window="contact"></div>
+      <div class="traffic-light maximize" data-action="maximize" data-window="contact"></div>
+    </div>
+  </div>
+  <div class="window-content">
+    <div class="window-header">
+      <h2>Direct Channels</h2>
+      <p>CLICK TO COPY</p>
+    </div>
+    <div class="contact-rows">
+      <button class="contact-btn" onclick="copyText('annikalavendar@gmail.com')">
+        <span>Email</span><strong>annikalavendar@gmail.com</strong>
+      </button>
+      <button class="contact-btn" onclick="copyText('https://github.com/annikamae')">
+        <span>GitHub</span><strong>github.com/annikamae</strong>
+      </button>
+      <button class="contact-btn" onclick="copyText('https://www.linkedin.com/in/annika-pasaje-a98792355/')">
+        <span>LinkedIn</span><strong>annika-pasaje</strong>
+      </button>
+      <button class="contact-btn" onclick="copyText('https://www.facebook.com/annika.mae.pasaje/')">
+        <span>Facebook</span><strong>annika.mae.pasaje</strong>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Experience Window -->
+<div class="window" id="window-experience" style="left: 55%; top: 28%;">
+  <div class="window-titlebar drag-handle" data-window="experience">
+    <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">Experience.app</span>
+    <div class="window-controls">
+      <div class="traffic-light close" data-action="close" data-window="experience"></div>
+      <div class="traffic-light minimize" data-action="minimize" data-window="experience"></div>
+      <div class="traffic-light maximize" data-action="maximize" data-window="experience"></div>
+    </div>
+  </div>
+  <div class="window-content">
+    <div class="window-header">
+      <h2>Current Roles</h2>
+      <p>ACTIVE &bull; VERIFIED</p>
+    </div>
+    <div class="experience-list">
+      <div class="experience-item">
+        <div class="experience-header">
           <div>
-            <div style="font-family:var(--font-mono);font-size:0.65rem;color:#e2956b;letter-spacing:0.1em;margin-bottom:4px;">ACTIVE ROLES</div>
-            <div style="font-family:var(--font-serif);font-size:1.15rem;color:#f8f5ef;font-weight:700;">2 Current Positions</div>
+            <h3>Web Development Intern</h3>
+            <div class="company">TechWave Developers</div>
+          </div>
+          <div class="current-badge-wrapper">
+            <span class="pulsing-dot"></span>
+            <span>Current</span>
           </div>
         </div>
-        <div class="frame-caption">
-          <span>01 // <strong>Experience</strong></span>
-          <span class="status-led"></span>
+        <p class="experience-desc">Building and documenting full-stack web experiences, shipping responsive interfaces, and collaborating on production client projects.</p>
+        <div class="experience-tags">
+          <span>Full-Stack</span><span>Web Dev</span><span>Documentation</span>
         </div>
       </div>
-      <div class="stone-plinth"></div>
-    </article>
-
-    <!-- 02. IDENTITY -->
-    <article class="exhibit-card" data-exhibit="about" tabindex="0" role="button" aria-label="Identity Exhibit">
-      <div class="glass-frame">
-        <span class="drag-hint-pill">DRAG / CLICK</span>
-        <div class="frame-window">
-          <img src="./img/profile.jpeg" alt="Annika Mae Pasaje" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%231c2331%22/%3E%3Ctext x=%2250%22 y=%2256%22 font-size=%2224%22 text-anchor=%22middle%22 fill=%22%23e5dfd2%22%3EAMP%3C/text%3E%3C/svg%3E'">
-        </div>
-        <div class="frame-caption">
-          <span>02 // <strong>Identity</strong></span>
-          <span class="status-led"></span>
-        </div>
-      </div>
-      <div class="stone-plinth"></div>
-    </article>
-
-    <!-- 03. SKILLS & STACK -->
-    <article class="exhibit-card" data-exhibit="skills" tabindex="0" role="button" aria-label="Skills and Stack Exhibit">
-      <div class="glass-frame">
-        <span class="drag-hint-pill">DRAG / CLICK</span>
-        <div class="frame-window" style="background:radial-gradient(circle at 50% 35%,#283447,#0e131c);display:grid;place-items:center;">
-          <svg viewBox="0 0 80 80" width="56" height="56" fill="none" stroke="#e2956b" stroke-width="1.5">
-            <polygon points="40,10 68,26 68,54 40,70 12,54 12,26"/>
-            <circle cx="40" cy="40" r="13" stroke="#f8f5ef"/>
-            <line x1="40" y1="10" x2="40" y2="27" stroke="rgba(255,255,255,0.35)"/>
-            <line x1="40" y1="53" x2="40" y2="70" stroke="rgba(255,255,255,0.35)"/>
-          </svg>
-        </div>
-        <div class="frame-caption">
-          <span>03 // <strong>Skills &amp; Stack</strong></span>
-          <span class="status-led"></span>
-        </div>
-      </div>
-      <div class="stone-plinth"></div>
-    </article>
-
-    <!-- 04. CONSOLIDATED PROJECTS ARCHIVE -->
-    <article class="exhibit-card" data-exhibit="projects" tabindex="0" role="button" aria-label="Projects Archive Exhibit">
-      <div class="glass-frame">
-        <span class="drag-hint-pill">DRAG / CLICK</span>
-        <div class="frame-window">
-          <div class="archive-stack-visual">
-            <div class="mini-print"><img src="./img/vital.png" alt="" onerror="this.style.display='none'"></div>
-            <div class="mini-print"><img src="./img/buddy.png" alt="" onerror="this.style.display='none'"></div>
-            <div class="mini-print"><img src="./img/court.png" alt="" onerror="this.style.display='none'"></div>
+      <div class="experience-item">
+        <div class="experience-header">
+          <div>
+            <h3>Frontend Developer</h3>
+            <div class="company">Ornyx.ai</div>
+          </div>
+          <div class="current-badge-wrapper">
+            <span class="pulsing-dot"></span>
+            <span>Current</span>
           </div>
         </div>
-        <div class="frame-caption">
-          <span>04 // <strong>Projects (3)</strong></span>
-          <span class="status-led"></span>
+        <p class="experience-desc">Designing and developing modern, motion-driven UI components and interactive flows using Astro, glassmorphic visuals, and responsive layouts.</p>
+        <div class="experience-tags">
+          <span>Astro</span><span>Frontend UI</span><span>Motion</span>
         </div>
       </div>
-      <div class="stone-plinth"></div>
-    </article>
-
-    <!-- 05. CONTACT -->
-    <article class="exhibit-card" data-exhibit="contact" tabindex="0" role="button" aria-label="Contact Exhibit">
-      <div class="glass-frame">
-        <span class="drag-hint-pill">DRAG / CLICK</span>
-        <div class="frame-window" style="background:radial-gradient(circle at 50% 35%,#332724,#131010);display:grid;place-items:center;">
-          <svg viewBox="0 0 80 80" width="52" height="52" fill="none" stroke="#e2956b" stroke-width="1.5">
-            <rect x="14" y="22" width="52" height="36" rx="2"/>
-            <polyline points="14,24 40,44 66,24"/>
-          </svg>
-        </div>
-        <div class="frame-caption">
-          <span>05 // <strong>Contact</strong></span>
-          <span class="status-led"></span>
-        </div>
-      </div>
-      <div class="stone-plinth"></div>
-    </article>
-  </section>
-</main>
-
-<!-- Layer where Printed Polaroids can be freely Dragged & Dropped -->
-<div id="printed-desk" aria-label="Draggable Printed Polaroids"></div>
-
-<!-- Drag-and-Drop Optical Capture Ring -->
-<div id="capture-dropzone" aria-label="Drop exhibit here to capture">
-  <span class="shutter-ring-icon"></span>
-  <span id="dropzone-label">DROP EXHIBIT HERE TO CAPTURE</span>
-</div>
-
-<!-- Fullscreen Through-The-Lens Optical Viewfinder Overlay -->
-<div class="optical-vignette" aria-hidden="true"></div>
-<div class="viewfinder-hud" aria-hidden="true">
-  <div class="vf-optics-frame"></div>
-  <div class="vf-top">
-    <span><i class="rec-indicator"></i>35MM OPTICAL LENS // F/1.4 PRIME</span>
-    <span id="captured-hud">FRAMES PRINTED: 0 / 5</span>
-  </div>
-  <div class="vf-bottom">
-    <span class="meter-scale">-2 • • -1 • • 0 • • +1 • • +2 &nbsp;|&nbsp; ISO 400 &nbsp; 1/500</span>
-    <span id="lens-coords">AF-S [X:000 Y:000]</span>
+    </div>
   </div>
 </div>
 
-<!-- Realistic Optical Camera Lens Cursor -->
-<div id="camera-lens-cursor" aria-hidden="true">
-  <svg viewBox="0 0 140 140" width="100%" height="100%">
-    <defs>
-      <radialGradient id="cursorGlass" cx="35%" cy="30%" r="70%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
-        <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.06"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
-      </radialGradient>
-    </defs>
-    <!-- Outer Matte Focusing Ring -->
-    <circle cx="70" cy="70" r="56" fill="url(#cursorGlass)" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
-    <circle cx="70" cy="70" r="49" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-dasharray="3 5"/>
-    <!-- Split-Image Microprism Center -->
-    <circle cx="70" cy="70" r="14" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
-    <line x1="56" y1="70" x2="84" y2="70" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
-    <!-- Viewfinder Corner Ticks -->
-    <path d="M22 36 L22 22 L36 22 M104 22 L118 22 L118 36 M118 104 L118 118 L104 118 M36 118 L22 118 L22 104" fill="none" stroke="#e2956b" stroke-width="2"/>
-    <!-- Mini Realistic Camera Top-Silhouette Indicator -->
-    <path d="M58 14 L63 8 L77 8 L82 14 Z" fill="rgba(255,255,255,0.85)"/>
-  </svg>
-  <span class="cursor-telemetry" id="cursor-status">LENS READY</span>
+<!-- Terminal Window -->
+<div class="window" id="window-terminal" style="left: 18%; top: 20%; width: 620px; min-height: 420px;">
+  <div class="window-titlebar drag-handle" data-window="terminal">
+    <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">Terminal</span>
+    <div class="window-controls">
+      <div class="traffic-light close" data-action="close" data-window="terminal"></div>
+      <div class="traffic-light minimize" data-action="minimize" data-window="terminal"></div>
+      <div class="traffic-light maximize" data-action="maximize" data-window="terminal"></div>
+    </div>
+  </div>
+  <div class="window-content" style="padding:0; display:flex; flex-direction:column; height:100%;">
+    <div class="terminal-screen" id="terminal-screen">
+      <div class="terminal-line"><span class="terminal-prompt">annika@annikaos:~$</span><span class="terminal-output">Type <span style="color:#e2956b;">help</span> for available commands.</span></div>
+    </div>
+    <div class="terminal-input-wrap">
+      <span class="terminal-prompt">annika@annikaos:~$</span>
+      <input type="text" id="terminal-input" autocomplete="off" autofocus placeholder="Type a command...">
+    </div>
+  </div>
 </div>
-
-<!-- Polaroid Inspection Close-Up Modal -->
-<div id="inspect-backdrop"></div>
-<aside id="polaroid-inspect-rig" aria-live="polite" aria-label="Developed Polaroid Inspection">
-  <div class="polaroid-print" id="inspect-content"></div>
-  <div class="photographer-grip" aria-hidden="true"></div>
-</aside>
 
 <script>
 /* =========================================================
-   PORTFOLIO ARCHIVE DATA (All original content & links preserved)
+   TOP BAR - LIVE TIME & BATTERY
+   ========================================================= */
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour12: false });
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+/* Simulated battery */
+let batteryLevel = 100;
+let batteryDraining = true;
+setInterval(() => {
+  if (batteryDraining) batteryLevel = Math.max(12, batteryLevel - 1);
+  else batteryLevel = Math.min(100, batteryLevel + 1);
+  if (batteryLevel <= 12) batteryDraining = false;
+  if (batteryLevel >= 100) batteryDraining = true;
+  const color = batteryLevel > 30 ? '#4ade80' : batteryLevel > 15 ? '#e2956b' : '#f87171';
+  const el = document.getElementById('battery');
+  el.style.color = color;
+  el.textContent = `● ${batteryLevel}%`;
+}, 1000);
+
+/* =========================================================
+   DATA: PROJECTS & TECH STACK (preserved from original)
    ========================================================= */
 const PROJECTS = [
   {
+    id: "court",
     name: "Court",
     img: "./img/court.png",
     fallback: "COURT // SPORTS PLATFORM",
@@ -1079,6 +1222,7 @@ const PROJECTS = [
     github: "https://github.com/annikamae/Court"
   },
   {
+    id: "buddybot",
     name: "Security Tester AI (BuddyBot)",
     img: "./img/buddy.png",
     fallback: "BUDDYBOT // SECURITY AI",
@@ -1087,10 +1231,11 @@ const PROJECTS = [
     github: "https://github.com/annikamae/buddybot"
   },
   {
+    id: "vital",
     name: "VITAL (NASA Space Apps)",
     img: "./img/vital.png",
     fallback: "VITAL // SPACE HEALTH SYSTEM",
-    desc: "The Astronaut Health Monitoring and Radiation Analysis System is an offline-first, edge-deployable software platform designed to monitor long-duration spaceflight crews during deep-space operations, integrating autonomous robotic blood sample processing, bio-telemetry, radiation dosimeter logging, and cytogenetic biodosimetry.",
+    desc: "The Astronaut Health Monitoring and Radiation Analysis System is an offline-first, edge-deployable software platform designed to monitor long-duration spaceflight crews during deep-space operations.",
     tags: ["Software", "Medical-Related", "NASA Space Apps"],
     github: "https://github.com/ohnathani/nasa-space-apps"
   }
@@ -1111,445 +1256,303 @@ const TECH_STACK = [
   { name: "SQL", textIcon: "SQL" }
 ];
 
-const PRINT_THUMBNAILS = {
-  experience: { title: "01. Experience", img: "", color: "#172033" },
-  about: { title: "02. Identity", img: "./img/profile.jpeg", color: "#1c2331" },
-  skills: { title: "03. Skills & Stack", img: "", color: "#1d2738" },
-  projects: { title: "04. Projects (3)", img: "./img/court.png", color: "#211f2b" },
-  contact: { title: "05. Contact", img: "", color: "#2b201e" }
-};
-
 /* =========================================================
-   OPTICAL CAMERA CURSOR & PARALLAX ENGINE
+   WINDOW MANAGEMENT
    ========================================================= */
-const scene = document.getElementById('surreal-scene');
-const lensCursor = document.getElementById('camera-lens-cursor');
-const cursorStatus = document.getElementById('cursor-status');
-const lensCoords = document.getElementById('lens-coords');
-const iris = document.getElementById('aperture-iris');
-const flash = document.getElementById('camera-flash');
-const dropzone = document.getElementById('capture-dropzone');
-const dropzoneLabel = document.getElementById('dropzone-label');
-const printedDesk = document.getElementById('printed-desk');
-const capturedHud = document.getElementById('captured-hud');
-const inspectBg = document.getElementById('inspect-backdrop');
-const inspectRig = document.getElementById('polaroid-inspect-rig');
-const inspectContent = document.getElementById('inspect-content');
-const toast = document.getElementById('toast');
+const windows = {};
+const dockItems = {};
 
-let capturedSet = new Set();
-let projectIdx = 0;
-let topZ = 25;
-let audioCtx;
-
-window.addEventListener('pointermove', (e) => {
-  lensCursor.style.left = e.clientX + 'px';
-  lensCursor.style.top = e.clientY + 'px';
-  lensCoords.textContent = `AF-S [X:${String(Math.round(e.clientX)).padStart(3,'0')} Y:${String(Math.round(e.clientY)).padStart(3,'0')}]`;
-
-  const nx = (e.clientX / window.innerWidth) - 0.5;
-  const ny = (e.clientY / window.innerHeight) - 0.5;
-  scene.style.transform = `translate(${nx * -24}px, ${ny * -14}px)`;
+document.querySelectorAll('.window').forEach(win => {
+  const id = win.dataset.window || win.id.replace('window-', '');
+  windows[id] = win;
+  dockItems[id] = document.querySelector(`.dock-item[data-app="${id}"]`);
 });
 
-/* Mechanical SLR Shutter Sound */
-function playShutterClick() {
-  if (!window.AudioContext && !window.webkitAudioContext) return;
-  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  const now = audioCtx.currentTime;
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = 'sawtooth';
-  osc.frequency.setValueAtTime(1250, now);
-  osc.frequency.exponentialRampToValueAtTime(95, now + 0.055);
-  osc.frequency.linearRampToValueAtTime(240, now + 0.25);
+let currentZ = 200;
+let activeWindow = null;
 
-  gain.gain.setValueAtTime(0.16, now);
-  gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
-  gain.gain.linearRampToValueAtTime(0.035, now + 0.11);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+function openWindow(id) {
+  const win = windows[id];
+  if (!win) return;
+  // Close all others, open this one
+  Object.values(windows).forEach(w => {
+    w.classList.remove('open');
+    if (w.dataset.window === id || w.id.replace('window-','') === id) {
+      // keep reference
+    }
+  });
+  // Bring all dock items to inactive
+  Object.values(dockItems).forEach(d => d.classList.remove('active-window'));
 
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start(now);
-  osc.stop(now + 0.28);
+  win.classList.add('open');
+  win.style.zIndex = ++currentZ;
+  if (dockItems[id]) dockItems[id].classList.add('active-window');
+  activeWindow = id;
+
+  // Focus terminal input if terminal
+  if (id === 'terminal') {
+    setTimeout(() => document.getElementById('terminal-input').focus(), 100);
+  }
 }
 
-/* =========================================================
-   DRAG-AND-DROP FOR EXHIBITS -> OPTICAL CAPTURE RING
-   ========================================================= */
-document.querySelectorAll('.exhibit-card').forEach(card => {
-  card.addEventListener('pointerenter', () => {
-    lensCursor.classList.add('focus-locked');
-    cursorStatus.textContent = "DRAG OR CLICK";
-  });
-  card.addEventListener('pointerleave', () => {
-    lensCursor.classList.remove('focus-locked');
-    cursorStatus.textContent = "LENS READY";
-  });
+function closeWindow(id) {
+  const win = windows[id];
+  if (!win) return;
+  win.classList.remove('open');
+  if (dockItems[id]) dockItems[id].classList.remove('active-window');
+  if (activeWindow === id) activeWindow = null;
+}
 
-  let startX = 0, startY = 0, dragging = false, moved = false;
+function minimizeWindow(id) {
+  closeWindow(id);
+}
 
-  card.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
-    dragging = true;
-    moved = false;
+function maximizeWindow(id) {
+  const win = windows[id];
+  if (!win) return;
+  if (win.classList.contains('maximized')) {
+    win.classList.remove('maximized');
+    win.style.width = '';
+    win.style.height = '';
+    win.style.left = '';
+    win.style.top = '';
+  } else {
+    win.classList.add('maximized');
+    win.style.width = 'calc(100vw - 40px)';
+    win.style.height = 'calc(100vh - 120px)';
+    win.style.left = '20px';
+    win.style.top = '60px';
+  }
+}
+
+/* Desktop icon click handlers */
+document.querySelectorAll('.app-icon').forEach(icon => {
+  icon.addEventListener('click', () => {
+    const app = icon.dataset.app;
+    openWindow(app);
+  });
+});
+
+/* Dock item click handlers */
+document.querySelectorAll('.dock-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const app = item.dataset.app;
+    if (app === 'finder') {
+      // Toggle desktop - just bring any window or do nothing special
+      return;
+    }
+    const win = windows[app];
+    if (win && win.classList.contains('open')) {
+      closeWindow(app);
+    } else {
+      openWindow(app);
+    }
+  });
+});
+
+/* Traffic light buttons */
+document.querySelectorAll('.traffic-light').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const action = btn.dataset.action;
+    const id = btn.dataset.window;
+    if (action === 'close') closeWindow(id);
+    if (action === 'minimize') minimizeWindow(id);
+    if (action === 'maximize') maximizeWindow(id);
+  });
+});
+
+/* Draggable windows */
+function makeDraggable(winEl) {
+  const titlebar = winEl.querySelector('.drag-handle');
+  if (!titlebar) return;
+  let isDragging = false;
+  let startX, startY, initialLeft, initialTop;
+
+  titlebar.addEventListener('mousedown', (e) => {
+    if (e.target.classList.contains('traffic-light')) return;
+    isDragging = true;
     startX = e.clientX;
     startY = e.clientY;
-    card.setPointerCapture(e.pointerId);
-    lensCursor.classList.add('dragging-mode');
-    cursorStatus.textContent = "DRAGGING...";
-    dropzone.classList.add('drop-ready');
+    initialLeft = winEl.offsetLeft;
+    initialTop = winEl.offsetTop;
+    winEl.style.zIndex = ++currentZ;
+    openWindow(winEl.dataset.window || winEl.id.replace('window-',''));
+    titlebar.classList.add('is-dragging');
+    e.preventDefault();
   });
 
-  card.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
     const dx = e.clientX - startX;
     const dy = e.clientY - startY;
-    if (Math.hypot(dx, dy) > 6) moved = true;
-
-    if (moved) {
-      card.classList.add('is-dragging');
-      const tilt = Math.max(-12, Math.min(12, dx * 0.04));
-      card.style.transform = `translate(${dx}px, ${dy}px) rotate(${tilt}deg) scale(1.03)`;
-
-      // Check overlap with Optical Capture Ring
-      const dz = dropzone.getBoundingClientRect();
-      const over = e.clientX >= dz.left - 30 && e.clientX <= dz.right + 30 &&
-                   e.clientY >= dz.top - 30 && e.clientY <= dz.bottom + 30;
-      dropzone.classList.toggle('drop-hover', over);
-      dropzoneLabel.textContent = over ? "RELEASE TO SNAP SHUTTER!" : "DROP EXHIBIT HERE TO CAPTURE";
-    }
+    winEl.style.left = `${initialLeft + dx}px`;
+    winEl.style.top = `${initialTop + dy}px`;
+    winEl.style.transform = 'translate(0,0) scale(1)';
+    winEl.classList.remove('maximized');
   });
 
-  const finishDrag = (e) => {
-    if (!dragging) return;
-    dragging = false;
-    card.classList.remove('is-dragging');
-    card.style.transform = '';
-    lensCursor.classList.remove('dragging-mode');
-    cursorStatus.textContent = "LENS READY";
+  document.addEventListener('mouseup', () => {
+    isDragging = false;
+    titlebar.classList.remove('is-dragging');
+  });
+}
 
-    const dz = dropzone.getBoundingClientRect();
-    const droppedInRing = moved &&
-      e.clientX >= dz.left - 30 && e.clientX <= dz.right + 30 &&
-      e.clientY >= dz.top - 30 && e.clientY <= dz.bottom + 30;
+Object.values(windows).forEach(makeDraggable);
 
-    dropzone.classList.remove('drop-ready', 'drop-hover');
-    dropzoneLabel.textContent = "DROP EXHIBIT HERE TO CAPTURE";
-
-    if (!moved || droppedInRing) {
-      triggerShutterCapture(card.dataset.exhibit);
-    }
-  };
-
-  card.addEventListener('pointerup', finishDrag);
-  card.addEventListener('pointercancel', finishDrag);
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      triggerShutterCapture(card.dataset.exhibit);
-    }
+/* Click on window content brings to front */
+document.querySelectorAll('.window').forEach(win => {
+  win.addEventListener('mousedown', () => {
+    const id = win.dataset.window || win.id.replace('window-','');
+    if (!win.classList.contains('open')) return;
+    win.style.zIndex = ++currentZ;
+    openWindow(id);
   });
 });
 
 /* =========================================================
-   CAPTURE SHUTTER + PRINT DRAGGABLE POLAROID ON DESK
+   ARSENAL GRID RENDER
    ========================================================= */
-function triggerShutterCapture(type) {
-  playShutterClick();
-
-  // Mechanical Aperture Iris + Flash
-  iris.classList.add('snap-shut');
-  setTimeout(() => {
-    iris.classList.remove('snap-shut');
-    flash.classList.add('strobe');
-    requestAnimationFrame(() => requestAnimationFrame(() => flash.classList.remove('strobe')));
-  }, 110);
-
-  // Track & Spawn Draggable Physical Polaroid on Desk
-  if (!capturedSet.has(type)) {
-    capturedSet.add(type);
-    document.querySelector(`[data-exhibit="${type}"]`)?.classList.add('captured');
-    capturedHud.textContent = `FRAMES PRINTED: ${capturedSet.size} / 5`;
-    spawnDraggablePrint(type, capturedSet.size - 1);
-  }
-
-  openInspectModal(type, true);
-}
-
-function spawnDraggablePrint(type, index) {
-  const info = PRINT_THUMBNAILS[type];
-  const print = document.createElement('div');
-  print.className = 'desk-polaroid';
-  const startLeft = 24 + (index * 32);
-  const startTop = window.innerHeight - 210 - (index * 14);
-  const rot = (index % 2 === 0 ? -1 : 1) * (4 + index * 2);
-
-  print.style.left = `${startLeft}px`;
-  print.style.top = `${startTop}px`;
-  print.style.transform = `rotate(${rot}deg)`;
-  print.style.zIndex = ++topZ;
-
-  print.innerHTML = `
-    <div class="desk-polaroid-img" style="background:${info.color};display:grid;place-items:center;color:#e2956b;font-family:var(--font-mono);font-size:0.68rem;">
-      ${info.img ? `<img src="${info.img}" alt="${info.title}" onerror="this.remove()">` : `<span>${info.title}</span>`}
-    </div>
-    <div class="desk-polaroid-label">
-      <span>${info.title}</span>
-      <span>↗</span>
-    </div>
-  `;
-
-  // Make each printed Polaroid freely draggable anywhere on screen!
-  let sx = 0, sy = 0, ox = 0, oy = 0, isDrag = false, wasMoved = false;
-
-  print.addEventListener('pointerenter', () => {
-    lensCursor.classList.add('focus-locked');
-    cursorStatus.textContent = "DRAG OR INSPECT";
-  });
-  print.addEventListener('pointerleave', () => {
-    lensCursor.classList.remove('focus-locked');
-    cursorStatus.textContent = "LENS READY";
-  });
-
-  print.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
-    isDrag = true;
-    wasMoved = false;
-    sx = e.clientX;
-    sy = e.clientY;
-    ox = parseFloat(print.style.left);
-    oy = parseFloat(print.style.top);
-    print.style.zIndex = ++topZ;
-    print.classList.add('dragging-print');
-    print.setPointerCapture(e.pointerId);
-    lensCursor.classList.add('dragging-mode');
-    cursorStatus.textContent = "MOVING PRINT";
-  });
-
-  print.addEventListener('pointermove', (e) => {
-    if (!isDrag) return;
-    const dx = e.clientX - sx;
-    const dy = e.clientY - sy;
-    if (Math.hypot(dx, dy) > 5) wasMoved = true;
-    print.style.left = `${ox + dx}px`;
-    print.style.top = `${oy + dy}px`;
-    const tilt = Math.max(-14, Math.min(14, dx * 0.05));
-    print.style.transform = `rotate(${rot + tilt}deg) scale(1.06)`;
-  });
-
-  const endPrintDrag = () => {
-    if (!isDrag) return;
-    isDrag = false;
-    print.classList.remove('dragging-print');
-    print.style.transform = `rotate(${rot}deg)`;
-    lensCursor.classList.remove('dragging-mode');
-    cursorStatus.textContent = "LENS READY";
-
-    // Clicking a desk print without dragging re-opens full inspection
-    if (!wasMoved) {
-      openInspectModal(type, false);
-    }
-  };
-
-  print.addEventListener('pointerup', endPrintDrag);
-  print.addEventListener('pointercancel', endPrintDrag);
-
-  printedDesk.appendChild(print);
-}
+const arsenalGrid = document.getElementById('arsenal-grid');
+arsenalGrid.innerHTML = TECH_STACK.map(t => `
+  <div class="arsenal-item">
+    ${t.icon ? `<img src="${t.icon}" alt="${t.name}">` : `<strong style="font-size:0.8rem;">${t.textIcon}</strong>`}
+    <span>${t.name}</span>
+  </div>
+`).join('');
 
 /* =========================================================
-   POLAROID INSPECTION MODAL RENDERING
+   FINDER PROJECT RENDER
    ========================================================= */
-function openInspectModal(type, developAnim) {
-  renderInspectBody(type, developAnim);
-  inspectBg.classList.add('open');
-  inspectRig.classList.add('risen');
+const finderContent = document.getElementById('finder-project-content');
+const sidebarItems = document.querySelectorAll('.sidebar-item');
+
+function renderProject(id) {
+  const p = PROJECTS.find(x => x.id === id);
+  if (!p) return;
+  sidebarItems.forEach(s => s.classList.toggle('active', s.dataset.project === id));
+  finderContent.innerHTML = `
+    <h2>${p.name}</h2>
+    <div class="project-card">
+      <div class="frame-window" style="height:160px; background:${p.img ? 'url('+p.img+')' : 'radial-gradient(circle at 50% 40%, #2b3242, #11131a)'}; background-size:cover; background-position:center; border-radius:6px; margin-bottom:12px; display:grid; place-items:center; color:#e2956b; font-family:var(--font-mono); font-size:0.72rem; text-align:center;">
+        ${p.img ? `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;opacity:0;">` : `<span>${p.fallback}</span>`}
+      </div>
+      <p>${p.desc}</p>
+      <div class="project-tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+      <a class="project-link" href="${p.github}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+    </div>
+  `;
 }
 
-function renderInspectBody(type, developAnim) {
-  if (type === 'experience') {
-    inspectContent.innerHTML = `
-      <div class="polaroid-photo-well" style="background:radial-gradient(circle at 50% 35%,#1e293b,#0f172a);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;text-align:center;">
-        <span style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.15em;color:#e2956b;">PROFESSIONAL CAREER</span>
-        <h3 style="font-family:var(--font-serif);font-size:1.8rem;color:#f8f5ef;margin-top:4px;">Current Roles</h3>
-        <div class="emulsion-film" id="emulsion"></div>
-      </div>
-      <div class="print-body">
-        <div class="experience-list">
-          <!-- Role 1 -->
-          <div class="experience-item">
-            <div class="experience-header">
-              <div>
-                <h3>Web Development Intern</h3>
-                <span class="company">TechWave Developers</span>
-              </div>
-              <div class="current-badge-wrapper">
-                <span class="pulsing-dot"></span>
-                <span>Current</span>
-              </div>
-            </div>
-            <p class="experience-desc">Building and documenting full-stack web experiences, shipping responsive interfaces, and collaborating on production client projects.</p>
-            <div class="print-tags">
-              <span>Full-Stack</span><span>Web Dev</span><span>Documentation</span>
-            </div>
-          </div>
+renderProject('court');
 
-          <!-- Role 2 -->
-          <div class="experience-item">
-            <div class="experience-header">
-              <div>
-                <h3>Frontend Developer</h3>
-                <span class="company">Ornyx.ai</span>
-              </div>
-              <div class="current-badge-wrapper">
-                <span class="pulsing-dot"></span>
-                <span>Current</span>
-              </div>
-            </div>
-            <p class="experience-desc">Designing and developing modern, motion-driven UI components and interactive flows using Astro, glassmorphic visuals, and responsive layouts.</p>
-            <div class="print-tags">
-              <span>Astro</span><span>Frontend UI</span><span>Motion</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="print-actions">
-        <span style="font-family:var(--font-mono);font-size:0.7rem;color:#71717a;">ACTIVE &amp; VERIFIED</span>
-        <button class="btn-ghost" onclick="closeInspect()">Pin to Desk</button>
-      </div>
-    `;
-  } else if (type === 'about') {
-    inspectContent.innerHTML = `
-      <div class="polaroid-photo-well">
-        <img src="./img/profile.jpeg" alt="Annika Mae Pasaje" onerror="this.style.display='none'">
-        <div class="emulsion-film" id="emulsion"></div>
-      </div>
-      <div class="print-body">
-        <h2>Annika Mae Pasaje</h2>
-        <p>Frontend Developer at Ornyx.ai and Web Development Intern at TechWave Developers. Cybersecurity enthusiast, UI/UX designer, and Aspiring Application Security Engineer. Member of SPACE Cybersecurity Group Davao and regular CTF participant.</p>
-        <div class="print-tags">
-          <span>Frontend UI</span><span>Cybersecurity</span><span>UI/UX Design</span><span>AppSec</span>
-        </div>
-      </div>
-      <div class="print-actions">
-        <a class="btn-dark" href="https://github.com/annikamae" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
-        <button class="btn-ghost" onclick="closeInspect()">Pin to Desk</button>
-      </div>
-    `;
-  } else if (type === 'skills') {
-    const matrix = TECH_STACK.map(t => `
-      <div class="arsenal-item">
-        ${t.icon ? `<img src="${t.icon}" alt="${t.name}">` : `<strong style="font-size:0.8rem;margin-bottom:2px;">${t.textIcon}</strong>`}
-        <span>${t.name}</span>
-      </div>
-    `).join('');
+sidebarItems.forEach(item => {
+  item.addEventListener('click', () => renderProject(item.dataset.project));
+});
 
-    inspectContent.innerHTML = `
-      <div class="polaroid-photo-well">
-        <div class="arsenal-matrix">${matrix}</div>
-        <div class="emulsion-film" id="emulsion"></div>
-      </div>
-      <div class="print-body">
-        <h2>Skills &amp; Technical Arsenal</h2>
-        <p><strong>Frontend &amp; Web:</strong> Astro, React, HTML5, CSS3, JavaScript, Full-Stack Development.<br>
-        <strong>Cybersecurity:</strong> Red/Blue Teaming, Ethical Hacking (SPACE Davao &amp; CTFs).<br>
-        <strong>Design &amp; Tools:</strong> Figma, Motion-driven UI, Glassmorphism, Linux, Python.</p>
-      </div>
-      <div class="print-actions">
-        <span style="font-family:var(--font-mono);font-size:0.7rem;color:#71717a;">12 CORE TOOLS</span>
-        <button class="btn-ghost" onclick="closeInspect()">Pin to Desk</button>
-      </div>
-    `;
-  } else if (type === 'projects') {
-    const p = PROJECTS[projectIdx];
-    const tabs = PROJECTS.map((_, i) => `
-      <button type="button" class="${i === projectIdx ? 'active' : ''}" onclick="switchArchiveProject(${i})">0${i + 1}</button>
-    `).join('');
-    const tags = p.tags.map(t => `<span>${t}</span>`).join('');
+/* =========================================================
+   TERMINAL
+   ========================================================= */
+const terminalScreen = document.getElementById('terminal-screen');
+const terminalInput = document.getElementById('terminal-input');
 
-    inspectContent.innerHTML = `
-      <div class="polaroid-photo-well">
-        <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<div style=\\'height:100%;display:grid;place-items:center;color:#faf7f0;font-family:var(--font-mono);\\'>${p.fallback}</div>')">
-        <div class="emulsion-film" id="emulsion"></div>
-      </div>
-      <div class="archive-bar">
-        <span>PROJECTS ARCHIVE: 0${projectIdx + 1} / 0${PROJECTS.length}</span>
-        <div class="archive-tabs">${tabs}</div>
-      </div>
-      <div class="print-body">
-        <h2>${p.name}</h2>
-        <p>${p.desc}</p>
-        <div class="print-tags">${tags}</div>
-      </div>
-      <div class="print-actions">
-        <a class="btn-dark" href="${p.github}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-        <button class="btn-ghost" onclick="closeInspect()">Pin to Desk</button>
-      </div>
-    `;
-  } else if (type === 'contact') {
-    inspectContent.innerHTML = `
-      <div class="polaroid-photo-well" style="display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2a2426,#111013);color:#faf7f0;text-align:center;">
-        <div>
-          <span style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.15em;color:#e2956b;">DIRECT CHANNELS</span>
-          <h3 style="font-family:var(--font-serif);font-size:2rem;margin-top:4px;">Let's Connect</h3>
-        </div>
-        <div class="emulsion-film" id="emulsion"></div>
-      </div>
-      <div class="print-body">
-        <div class="contact-rows">
-          <button class="contact-btn" onclick="copyText('annikalavendar@gmail.com')">
-            <span>Email</span><strong>annikalavendar@gmail.com</strong>
-          </button>
-          <button class="contact-btn" onclick="copyText('https://github.com/annikamae')">
-            <span>GitHub</span><strong>github.com/annikamae</strong>
-          </button>
-          <button class="contact-btn" onclick="copyText('https://www.linkedin.com/in/annika-pasaje-a98792355/')">
-            <span>LinkedIn</span><strong>annika-pasaje</strong>
-          </button>
-          <button class="contact-btn" onclick="copyText('https://www.facebook.com/annika.mae.pasaje/')">
-            <span>Facebook</span><strong>annika.mae.pasaje</strong>
-          </button>
-        </div>
-      </div>
-      <div class="print-actions">
-        <span style="font-family:var(--font-mono);font-size:0.7rem;color:#71717a;">CLICK TO COPY</span>
-        <button class="btn-ghost" onclick="closeInspect()">Pin to Desk</button>
-      </div>
-    `;
+function terminalPrint(text, className = '') {
+  const line = document.createElement('div');
+  line.className = 'terminal-line ' + className;
+  line.textContent = text;
+  terminalScreen.appendChild(line);
+  terminalScreen.scrollTop = terminalScreen.scrollHeight;
+}
+
+function terminalPrompt() {
+  const line = document.createElement('div');
+  line.className = 'terminal-line';
+  line.innerHTML = '<span class="terminal-prompt">annika@annikaos:~$</span> <span class="cursor">_</span>';
+  terminalScreen.appendChild(line);
+  terminalScreen.scrollTop = terminalScreen.scrollHeight;
+  return line;
+}
+
+function handleCommand(cmd) {
+  const c = cmd.trim().toLowerCase();
+  const parts = c.split(/\s+/);
+  const command = parts[0];
+  const args = parts.slice(1);
+
+  switch (command) {
+    case 'help':
+      terminalPrint('Available commands:');
+      terminalPrint('  help        Show this help message');
+      terminalPrint('  whoami      Display user info');
+      terminalPrint('  skills      List technical arsenal');
+      terminalPrint('  projects    List portfolio projects');
+      terminalPrint('  clear       Clear the screen');
+      terminalPrint('  exit        Close terminal');
+      break;
+    case 'whoami':
+      terminalPrint('annika mae pasaje');
+      terminalPrint('  frontend developer @ ornyx.ai');
+      terminalPrint('  web dev intern @ techwave developers');
+      terminalPrint('  appsec enthusiast &bull; ctf participant');
+      break;
+    case 'skills':
+      terminalPrint('Technical Arsenal:');
+      TECH_STACK.forEach(t => terminalPrint(`  - ${t.name}`));
+      break;
+    case 'projects':
+      terminalPrint('Projects Archive:');
+      PROJECTS.forEach((p, i) => terminalPrint(`  0${i+1}. ${p.name}`));
+      break;
+    case 'clear':
+      terminalScreen.innerHTML = '';
+      break;
+    case 'exit':
+      closeWindow('terminal');
+      break;
+    default:
+      terminalPrint(`command not found: ${command}`, 'terminal-output');
   }
+  terminalInput.value = '';
+}
 
-  requestAnimationFrame(() => {
-    const film = document.getElementById('emulsion');
-    if (film) {
-      if (developAnim) setTimeout(() => film.classList.add('developed'), 180);
-      else film.classList.add('developed');
+terminalInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    const cmd = terminalInput.value;
+    terminalPrint(`<span class="terminal-prompt">annika@annikaos:~$</span> ${cmd}`);
+    handleCommand(cmd);
+  }
+});
+
+/* Ensure terminal input keeps focus */
+window.addEventListener('click', (e) => {
+  if (document.getElementById('window-terminal').classList.contains('open') &&
+      !e.target.closest('.window-controls') &&
+      !e.target.closest('.traffic-light')) {
+    if (!e.target.closest('#terminal-input')) {
+      terminalInput.focus();
     }
-  });
-}
+  }
+});
 
-function switchArchiveProject(idx) {
-  projectIdx = idx;
-  playShutterClick();
-  renderInspectBody('projects', false);
-}
-
-function closeInspect() {
-  inspectRig.classList.remove('risen');
-  inspectBg.classList.remove('open');
-}
-
+/* =========================================================
+   COPY TO CLIPBOARD + TOAST
+   ========================================================= */
 function copyText(val) {
-  if (navigator.clipboard) navigator.clipboard.writeText(val);
-  toast.textContent = `Copied: ${val}`;
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2000);
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(val);
+    showToast(`Copied: ${val}`);
+  }
 }
 
-inspectBg.addEventListener('click', closeInspect);
-window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInspect(); });
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+/* Initialize: open Identity window by default */
+setTimeout(() => openWindow('identity'), 300);
 </script>
 </body>
 </html>
