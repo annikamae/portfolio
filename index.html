@@ -1303,7 +1303,8 @@ const dockItems = {};
 document.querySelectorAll('.window').forEach(win => {
   const id = win.dataset.window || win.id.replace('window-', '');
   windows[id] = win;
-  dockItems[id] = document.querySelector(`.dock-item[data-app="${id}"]`);
+  const dockEl = document.querySelector(`.dock-item[data-app="${id}"]`);
+  if (dockEl) dockItems[id] = dockEl;
 });
 
 let currentZ = 200;
@@ -1315,12 +1316,11 @@ function openWindow(id) {
   // Close all others, open this one
   Object.values(windows).forEach(w => {
     w.classList.remove('open');
-    if (w.dataset.window === id || w.id.replace('window-','') === id) {
-      // keep reference
-    }
   });
-  // Bring all dock items to inactive
-  Object.values(dockItems).forEach(d => d.classList.remove('active-window'));
+  // Bring all dock items to inactive (skip nulls)
+  Object.values(dockItems).forEach(d => {
+    if (d) d.classList.remove('active-window');
+  });
 
   win.classList.add('open');
   win.style.zIndex = ++currentZ;
