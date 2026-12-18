@@ -21,6 +21,11 @@
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23f4f4f5' d='M12 8c0-1.4 1.1-2.5 2.5-2.5S17 6.6 17 8s-1.1 2.5-2.5 2.5S12 9.4 12 8Zm0-3c-1.4 0-2.5 1.1-2.5 2.5S6.6 13 8 13s2.5-1.1 2.5-2.5S9.4 5 8 5Z'/%3E%3C/svg%3E") 8 8, auto;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23f4f4f5' d='M12 8c0-1.4 1.1-2.5 2.5-2.5S17 6.6 17 8s-1.1 2.5-2.5 2.5S12 9.4 12 8Zm0-3c-1.4 0-2.5 1.1-2.5 2.5S6.6 13 8 13s2.5-1.1 2.5-2.5S9.4 5 8 5Z'/%3E%3C/svg%3E") 8 8, auto;
+  --cursor-grab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23f4f4f5' d='M12 8c0-1.4 1.1-2.5 2.5-2.5S17 6.6 17 8s-1.1 2.5-2.5 2.5S12 9.4 12 8Zm0-3c-1.4 0-2.5 1.1-2.5 2.5S6.6 13 8 13s2.5-1.1 2.5-2.5S9.4 5 8 5Z'/%3E%3C/svg%3E") 8 8, -webkit-grab; auto;
+  --cursor-ibeam: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23f4f4f5' d='M12 8c0-1.4 1.1-2.5 2.5-2.5S17 6.6 17 8s-1.1 2.5-2.5 2.5S12 9.4 12 8Zm0-3c-1.4 0-2.5 1.1-2.5 2.5S6.6 13 8 13s2.5-1.1 2.5-2.5S9.4 5 8 5Z'/%3E%3C/svg%3E") 4 13, auto;
+  --cursor-resize: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23f4f4f5' d='M12 8c0-1.4 1.1-2.5 2.5-2.5S17 6.6 17 8s-1.1 2.5-2.5 2.5S12 9.4 12 8Zm0-3c-1.4 0-2.5 1.1-2.5 2.5S6.6 13 8 13s2.5-1.1 2.5-2.5S9.4 5 8 5Z'/%3E%3C/svg%3E" 14 14, ne-resize, nw-resize, e-resize, w-resize, s-resize, se-resize, sw-resize; auto;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -888,6 +893,32 @@ html, body {
 @media (hover: none) and (pointer: coarse) {
   body { cursor: auto; }
 }
+
+/* Custom cursor application */
+body {
+  cursor: var(--cursor-default);
+}
+
+body:hover {
+  cursor: var(--cursor-pointer);
+}
+
+/* Apply specific cursors based on element state */
+.window-titlebar.drag-handle { cursor: var(--cursor-grab); }
+.window-titlebar.drag-handle.is-dragging { cursor: grabbing; }
+
+/* Resize cursors for window edges */
+#window-identity, #window-arsenal, #window-projects, #window-contact, #window-experience, #window-terminal {
+  resize: both;
+  overflow: auto;
+}
+
+/* I-beam for text inputs and content */
+.terminal-input-wrap input, .contact-btn, .project-link, .experience-item p, .identity-bio {
+  cursor: var(--cursor-ibeam);
+}
+
+/* Resize cursors when at window edges (handled by browser default for resize) */
 </style>
 </head>
 <body>
@@ -908,6 +939,7 @@ html, body {
   <div id="top-bar-right">
     <div id="clock">--:--:--</div>
     <span id="battery">● 100%</span>
+    <button id="mute-btn" title="Mute/Unmute sound FX" onclick="toggleMute()" style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-muted);background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);padding:2px 8px;border-radius:4px;cursor:pointer;">Mute</button>
   </div>
 </div>
 
@@ -1553,6 +1585,54 @@ function showToast(msg) {
 
 /* Initialize: open Identity window by default */
 setTimeout(() => openWindow('identity'), 300);
+
+/* =========================================================
+   WEB AUDIO API - CLICK SOUND FX & MUTE TOGGLE
+   ========================================================= */
+const clickSoundContext = new (window.AudioContext || window.webkitAudioContext)();
+let isMuted = false;
+
+function createClickSound() {
+  if (isMuted) return;
+  try {
+    const oscillator = clickSoundContext.createOscillator();
+    const gainNode = clickSoundContext.createGain();
+
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(1000, clickSoundContext.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(2000, clickSoundContext.currentTime + 0.1);
+
+    gainNode.gain.setValueAtTime(0.1, clickSoundContext.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.01, clickSoundContext.currentTime + 0.1);
+
+    oscillator.connect(gainNode);
+    gainNode.connect(clickSoundContext.destination);
+    oscillator.start();
+    oscillator.stop(clickSoundContext.currentTime + 0.1);
+  } catch (e) {
+    // Ignore errors if context is suspended
+  }
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  const muteBtn = document.getElementById('mute-btn');
+  if (muteBtn) {
+    muteBtn.textContent = isMuted ? 'Unmute' : 'Mute';
+  }
+}
+
+// Auto-resume context on first user interaction
+document.addEventListener('click', () => {
+  if (clickSoundContext.suspended) {
+    clickSoundContext.resume();
+  }
+}, { once: true });
+
+// Apply click sound to all interactive elements
+document.querySelectorAll('.dock-item, .app-icon, .traffic-light, .contact-btn, #terminal-input').forEach(el => {
+  el.addEventListener('click', createClickSound);
+});
 </script>
 </body>
 </html>
