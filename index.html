@@ -837,15 +837,19 @@ html, body {
   #top-bar-left { gap: 10px; }
   #top-bar-right { gap: 12px; }
   #desktop { inset: 28px 0 84px 0; padding: 16px; gap: 16px; }
+  .desktop-header h1 { font-size: 1.35rem; }
+  .desktop-header p { font-size: 0.72rem; }
   .app-grid {
-    grid-template-columns: repeat(2, 90px);
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
+    max-width: 100%;
   }
-  .app-icon .icon-well { width: 76px; height: 76px; }
-  .app-icon svg { width: 36px; height: 36px; }
-  .dock { gap: 14px; padding: 6px 12px; }
-  .dock-item { width: 44px; height: 44px; }
-  .dock-item svg, .dock-item img { width: 22px; height: 22px; }
+  .app-icon { min-width: 0; }
+  .app-icon .icon-well { width: 72px; height: 72px; }
+  .app-icon svg { width: 34px; height: 34px; }
+  .dock { gap: 12px; padding: 6px 10px; }
+  .dock-item { width: 42px; height: 42px; }
+  .dock-item svg, .dock-item img { width: 20px; height: 20px; }
   .dock-label { font-size: 0.55rem; bottom: -22px; }
   .window {
     width: calc(100vw - 24px) !important;
@@ -862,14 +866,52 @@ html, body {
   #terminal-input { font-size: 0.75rem; }
   .window-titlebar { height: 30px; padding: 0 8px; }
   .traffic-light { width: 12px; height: 12px; }
-  /* Disable mouse-only dragging on touch devices */
+  /* Disable mouse-only dragging cursor on touch devices */
   .window-titlebar.drag-handle { cursor: default; }
+  .contact-rows { flex-direction: column; gap: 8px; }
+  .contact-btn { width: 100%; justify-content: flex-start; padding: 12px 14px; font-size: 0.85rem; }
+  .experience-item { padding: 12px 14px; font-size: 0.9rem; }
+  .identity-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .identity-tags span { font-size: 0.75rem; padding: 4px 10px; }
 }
 
-/* Touch: disable window dragging entirely on coarse-pointer/touch devices */
+/* Very small phones: single-column app grid, tighter everything */
+@media (max-width: 480px) {
+  #desktop { inset: 28px 0 80px 0; padding: 12px; gap: 12px; }
+  .desktop-header h1 { font-size: 1.2rem; }
+  .desktop-header p { font-size: 0.68rem; }
+  .app-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+  .app-icon .icon-well { width: 80px; height: 80px; }
+  .app-icon svg { width: 38px; height: 38px; }
+  .dock { gap: 10px; padding: 5px 8px; }
+  .dock-item { width: 40px; height: 40px; }
+  .window {
+    width: calc(100vw - 16px) !important;
+    left: 8px !important;
+  }
+  .contact-btn { padding: 10px 12px; font-size: 0.8rem; }
+  .arsenal-item { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+}
+
+/* Touch: disable window dragging cursor on coarse-pointer/touch devices */
 @media (pointer: coarse) {
   .window-titlebar.drag-handle { cursor: default; }
   .window-titlebar.drag-handle.is-dragging { cursor: default; }
+}
+
+/* Ensure tap targets are at least 44x44px on touch devices */
+@media (pointer: coarse) and (max-width: 768px) {
+  .app-icon, .dock-item, .sidebar-item, .traffic-light, .contact-btn, .project-link {
+    min-height: 44px;
+  }
+  .window-titlebar.drag-handle {
+    touch-action: none;
+  }
 }
 
 /* ========================================================

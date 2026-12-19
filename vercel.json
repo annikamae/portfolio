@@ -9,6 +9,10 @@
   ],
   "routes": [
     {
+      "src": "/img/(.*)",
+      "dest": "/img/$1"
+    },
+    {
       "src": "/(.*)",
       "dest": "/index.html"
     }
