@@ -1,12 +1,6 @@
 {
   "version": 2,
   "name": "annikaos-portfolio",
-  "builds": [
-    {
-      "src": "index.html",
-      "use": "@vercel/static"
-    }
-  ],
   "routes": [
     {
       "src": "/img/(.*)",
