@@ -376,9 +376,14 @@ html, body {
 .traffic-light {
   width: 14px;
   height: 14px;
+  min-width: 14px;
+  min-height: 14px;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   cursor: pointer;
   transition: transform 0.1s ease, filter 0.15s ease;
+  flex-shrink: 0;
+  padding: 0;
 }
 
 .traffic-light.close { background: #ff5f56; box-shadow: 0 0 0 1px rgba(0,0,0,0.2); }
@@ -616,6 +621,7 @@ html, body {
 
 .project-tags {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 14px;
 }
@@ -628,6 +634,7 @@ html, body {
   border: 1px solid var(--glass-border);
   border-radius: 4px;
   color: var(--ink-muted);
+  white-space: nowrap;
 }
 
 .project-link {
@@ -865,7 +872,7 @@ html, body {
   .terminal-screen { font-size: 0.75rem; overflow-x: hidden; overflow-wrap: break-word; }
   #terminal-input { font-size: 0.75rem; }
   .window-titlebar { height: 30px; padding: 0 8px; }
-  .traffic-light { width: 12px; height: 12px; }
+  .traffic-light { width: 12px; height: 12px; min-width: 12px; min-height: 12px; aspect-ratio: 1 / 1; padding: 0; flex-shrink: 0; }
   /* Disable mouse-only dragging cursor on touch devices */
   .window-titlebar.drag-handle { cursor: default; }
   .contact-rows { flex-direction: column; gap: 8px; }
@@ -906,8 +913,18 @@ html, body {
 
 /* Ensure tap targets are at least 44x44px on touch devices */
 @media (pointer: coarse) and (max-width: 768px) {
-  .app-icon, .dock-item, .sidebar-item, .traffic-light, .contact-btn, .project-link {
+  .app-icon, .dock-item, .sidebar-item, .contact-btn, .project-link {
     min-height: 44px;
+  }
+  .traffic-light {
+    /* Keep circular, expand tap target via pseudo-element */
+    position: relative;
+  }
+  .traffic-light::after {
+    content: '';
+    position: absolute;
+    inset: -15px;
+    border-radius: 50%;
   }
   .window-titlebar.drag-handle {
     touch-action: none;
@@ -1089,7 +1106,7 @@ html, body {
   </div>
   <div class="window-content">
     <div class="identity-avatar">
-      <img src="./img/profile.jpeg" alt="Annika Mae Pasaje" onerror="this.style.display='none';this.parentElement.querySelector('.avatar-fallback').style.display='grid';">
+      <img src="/img/profile.jpeg" alt="Annika Mae Pasaje" onerror="this.style.display='none';this.parentElement.querySelector('.avatar-fallback').style.display='grid';">
       <div class="avatar-fallback" style="display:none;">AMP</div>
     </div>
     <div class="identity-name">Annika Mae Pasaje</div>
@@ -1285,7 +1302,7 @@ const PROJECTS = [
   {
     id: "court",
     name: "Court",
-    img: "./img/court.png",
+    img: "/img/court.png",
     fallback: "COURT // SPORTS PLATFORM",
     desc: "Discover sports clubs, tournaments, and athletes in one platform. Project made using React, Node.js, Supabase, HTML and CSS.",
     tags: ["React", "Node.js", "Supabase", "Web Development"],
@@ -1294,7 +1311,7 @@ const PROJECTS = [
   {
     id: "buddybot",
     name: "Security Tester AI (BuddyBot)",
-    img: "./img/buddy.png",
+    img: "/img/buddy.png",
     fallback: "BUDDYBOT // SECURITY AI",
     desc: "Ongoing AI project designed to help test an app's cybersecurity protocols. It accepts code, images, and could also run on GitHub to suggest improvements for better security.",
     tags: ["AI", "Machine Learning", "AppSec"],
@@ -1303,7 +1320,7 @@ const PROJECTS = [
   {
     id: "vital",
     name: "VITAL (NASA Space Apps)",
-    img: "./img/vital.png",
+    img: "/img/vital.png",
     fallback: "VITAL // SPACE HEALTH SYSTEM",
     desc: "The Astronaut Health Monitoring and Radiation Analysis System is an offline-first, edge-deployable software platform designed to monitor long-duration spaceflight crews during deep-space operations.",
     tags: ["Software", "Medical-Related", "NASA Space Apps"],
