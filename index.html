@@ -21,11 +21,6 @@
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23f4f4f5' d='M12 8c0-1.4 1.1-2.5 2.5-2.5S17 6.6 17 8s-1.1 2.5-2.5 2.5S12 9.4 12 8Zm0-3c-1.4 0-2.5 1.1-2.5 2.5S6.6 13 8 13s2.5-1.1 2.5-2.5S9.4 5 8 5Z'/%3E%3C/svg%3E") 8 8, auto;
-  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23f4f4f5' d='M12 8c0-1.4 1.1-2.5 2.5-2.5S17 6.6 17 8s-1.1 2.5-2.5 2.5S12 9.4 12 8Zm0-3c-1.4 0-2.5 1.1-2.5 2.5S6.6 13 8 13s2.5-1.1 2.5-2.5S9.4 5 8 5Z'/%3E%3C/svg%3E") 8 8, auto;
-  --cursor-grab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23f4f4f5' d='M12 8c0-1.4 1.1-2.5 2.5-2.5S17 6.6 17 8s-1.1 2.5-2.5 2.5S12 9.4 12 8Zm0-3c-1.4 0-2.5 1.1-2.5 2.5S6.6 13 8 13s2.5-1.1 2.5-2.5S9.4 5 8 5Z'/%3E%3C/svg%3E") 8 8, -webkit-grab; auto;
-  --cursor-ibeam: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23f4f4f5' d='M12 8c0-1.4 1.1-2.5 2.5-2.5S17 6.6 17 8s-1.1 2.5-2.5 2.5S12 9.4 12 8Zm0-3c-1.4 0-2.5 1.1-2.5 2.5S6.6 13 8 13s2.5-1.1 2.5-2.5S9.4 5 8 5Z'/%3E%3C/svg%3E") 4 13, auto;
-  --cursor-resize: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%23f4f4f5' d='M12 8c0-1.4 1.1-2.5 2.5-2.5S17 6.6 17 8s-1.1 2.5-2.5 2.5S12 9.4 12 8Zm0-3c-1.4 0-2.5 1.1-2.5 2.5S6.6 13 8 13s2.5-1.1 2.5-2.5S9.4 5 8 5Z'/%3E%3C/svg%3E" 14 14, ne-resize, nw-resize, e-resize, w-resize, s-resize, se-resize, sw-resize; auto);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -92,7 +87,7 @@ html, body {
   align-items: center;
   justify-content: space-between;
   padding: 0 20px;
-  z-index: 100;
+  z-index: 1000;
   font-family: var(--font-mono);
   font-size: 0.72rem;
 }
@@ -206,7 +201,6 @@ html, body {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  cursor: default;
   transition: transform 0.2s ease;
 }
 
@@ -269,7 +263,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 22px;
-  z-index: 90;
+  z-index: 950;
 }
 
 .dock-item {
@@ -315,7 +309,6 @@ html, body {
   font-size: 0.6rem;
   color: var(--ink-muted);
   white-space: nowrap;
-  opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s ease;
 }
@@ -342,14 +335,14 @@ html, body {
   display: flex;
   flex-direction: column;
   z-index: 100;
-  transform: translate(-50%, -50%) scale(0.92);
+  transform: scale(0.92);
   opacity: 0;
   pointer-events: none;
   transition: transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.18s ease;
 }
 
 .window.open {
-  transform: translate(-50%, -50%) scale(1);
+  transform: scale(1);
   opacity: 1;
   pointer-events: auto;
 }
@@ -369,17 +362,15 @@ html, body {
   justify-content: space-between;
   padding: 0 10px;
   cursor: default;
-  -webkit-app-region: drag;
 }
 
 .window-titlebar.drag-handle {
-  cursor: move;
+  cursor: grab;
 }
 
 .window-controls {
   display: flex;
   gap: 10px;
-  -webkit-app-region: no-drag;
 }
 
 .traffic-light {
@@ -543,6 +534,8 @@ html, body {
 .finder-window {
   display: flex;
   height: 100%;
+  padding: 0;
+  overflow: hidden;
 }
 
 .finder-sidebar {
@@ -562,7 +555,7 @@ html, body {
   color: var(--ink-muted);
   padding: 8px 10px;
   border-radius: 6px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: all 0.15s ease;
   white-space: nowrap;
 }
@@ -739,7 +732,7 @@ html, body {
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.64rem;
-  color: #065f46;
+  color: var(--hud-green);
   white-space: nowrap;
 }
 
@@ -834,22 +827,49 @@ html, body {
     grid-template-columns: repeat(3, 96px);
     gap: 26px;
   }
-  .window {
-    width: 92vw;
-    left: 50% !important;
-    top: 50% !important;
-    min-height: 60vh;
-  }
   .finder-sidebar { width: 140px; }
   #desktop { padding: 24px; gap: 20px; }
   .dock-item { width: 44px; height: 44px; }
 }
 
-@media (max-width: 600px) {
-  .app-grid { grid-template-columns: repeat(2, 90px); gap: 20px; }
+@media (max-width: 768px) {
+  #top-bar { padding: 0 12px; font-size: 0.65rem; gap: 10px; }
+  #top-bar-left { gap: 10px; }
+  #top-bar-right { gap: 12px; }
+  #desktop { inset: 28px 0 84px 0; padding: 16px; gap: 16px; }
+  .app-grid {
+    grid-template-columns: repeat(2, 90px);
+    gap: 20px;
+  }
   .app-icon .icon-well { width: 76px; height: 76px; }
-  .window-content { padding: 16px; }
+  .app-icon svg { width: 36px; height: 36px; }
+  .dock { gap: 14px; padding: 6px 12px; }
+  .dock-item { width: 44px; height: 44px; }
+  .dock-item svg, .dock-item img { width: 22px; height: 22px; }
+  .dock-label { font-size: 0.55rem; bottom: -22px; }
+  .window {
+    width: calc(100vw - 24px) !important;
+    max-height: calc(100vh - 112px);
+    left: 12px !important;
+    top: 44px !important;
+    min-height: auto;
+    overflow-y: auto;
+    overflow-wrap: break-word;
+  }
+  .window-content { padding: 16px; overflow-y: auto; overflow-wrap: break-word; }
   .finder-sidebar { width: 120px; padding: 12px 8px; }
+  .terminal-screen { font-size: 0.75rem; overflow-x: hidden; overflow-wrap: break-word; }
+  #terminal-input { font-size: 0.75rem; }
+  .window-titlebar { height: 30px; padding: 0 8px; }
+  .traffic-light { width: 12px; height: 12px; }
+  /* Disable mouse-only dragging on touch devices */
+  .window-titlebar.drag-handle { cursor: default; }
+}
+
+/* Touch: disable window dragging entirely on coarse-pointer/touch devices */
+@media (pointer: coarse) {
+  .window-titlebar.drag-handle { cursor: default; }
+  .window-titlebar.drag-handle.is-dragging { cursor: default; }
 }
 
 /* ========================================================
@@ -885,7 +905,7 @@ html, body {
   backdrop-filter: blur(12px);
   opacity: 0;
   pointer-events: none;
-  z-index: 200;
+  z-index: 1100;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(-10px); }
@@ -895,36 +915,6 @@ html, body {
 ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
 
-/* No custom cursor on mobile for performance */
-@media (hover: none) and (pointer: coarse) {
-  body { cursor: auto; }
-}
-
-/* Custom cursor application */
-body {
-  cursor: var(--cursor-default);
-}
-
-body:hover {
-  cursor: var(--cursor-pointer);
-}
-
-/* Apply specific cursors based on element state */
-.window-titlebar.drag-handle { cursor: var(--cursor-grab); }
-.window-titlebar.drag-handle.is-dragging { cursor: grabbing; }
-
-/* Resize cursors for window edges */
-#window-identity, #window-arsenal, #window-projects, #window-contact, #window-experience, #window-terminal {
-  resize: both;
-  overflow: auto;
-}
-
-/* I-beam for text inputs and content */
-.terminal-input-wrap input, .contact-btn, .project-link, .experience-item p, .identity-bio {
-  cursor: var(--cursor-ibeam);
-}
-
-/* Resize cursors when at window edges (handled by browser default for resize) */
 </style>
 </head>
 <body>
@@ -958,7 +948,7 @@ body:hover {
 
   <div class="app-grid">
     <!-- Identity.app -->
-    <div class="app-icon" data-app="identity" title="Identity.app">
+    <div class="app-icon" tabindex="0" data-app="identity" title="Identity.app" role="button">
       <div class="icon-well">
         <svg viewBox="0 0 64 64" fill="none" stroke="#e2956b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="32" cy="24" r="10"/>
@@ -969,7 +959,7 @@ body:hover {
     </div>
 
     <!-- Arsenal.app -->
-    <div class="app-icon" data-app="arsenal" title="Arsenal.app">
+    <div class="app-icon" tabindex="0" data-app="arsenal" title="Arsenal.app" role="button">
       <div class="icon-well">
         <svg viewBox="0 0 64 64" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="32,8 56,24 56,48 32,64 8,48 8,24"/>
@@ -980,7 +970,7 @@ body:hover {
     </div>
 
     <!-- Projects.app -->
-    <div class="app-icon" data-app="projects" title="Projects.app">
+    <div class="app-icon" tabindex="0" data-app="projects" title="Projects.app" role="button">
       <div class="icon-well">
         <svg viewBox="0 0 64 64" fill="none" stroke="#e2956b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <rect x="10" y="14" width="44" height="36" rx="4"/>
@@ -993,7 +983,7 @@ body:hover {
     </div>
 
     <!-- Contact.app -->
-    <div class="app-icon" data-app="contact" title="Contact.app">
+    <div class="app-icon" tabindex="0" data-app="contact" title="Contact.app" role="button">
       <div class="icon-well">
         <svg viewBox="0 0 64 64" fill="none" stroke="#e2956b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M8 18s6-4 12-4 12 4 12 4"/>
@@ -1005,7 +995,7 @@ body:hover {
     </div>
 
     <!-- Experience.app -->
-    <div class="app-icon" data-app="experience" title="Experience.app">
+    <div class="app-icon" tabindex="0" data-app="experience" title="Experience.app" role="button">
       <div class="icon-well">
         <svg viewBox="0 0 64 64" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <rect x="10" y="16" width="44" height="32" rx="4"/>
@@ -1021,7 +1011,7 @@ body:hover {
 
 <!-- Dock -->
 <div id="dock">
-  <div class="dock-item" data-app="terminal" title="Terminal">
+  <div class="dock-item" tabindex="0" data-app="terminal" title="Terminal" role="button">
     <svg viewBox="0 0 64 64" fill="none" stroke="#00ff41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M10 20h44v30H10z"/>
       <line x1="10" y1="14" x2="20" y2="14"/>
@@ -1050,9 +1040,9 @@ body:hover {
   <div class="window-titlebar drag-handle" data-window="identity">
     <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">Identity.app</span>
     <div class="window-controls">
-      <div class="traffic-light close" data-action="close" data-window="identity"></div>
-      <div class="traffic-light minimize" data-action="minimize" data-window="identity"></div>
-      <div class="traffic-light maximize" data-action="maximize" data-window="identity"></div>
+      <div class="traffic-light close" tabindex="0" role="button" data-action="close" data-window="identity"></div>
+      <div class="traffic-light minimize" tabindex="0" role="button" data-action="minimize" data-window="identity"></div>
+      <div class="traffic-light maximize" tabindex="0" role="button" data-action="maximize" data-window="identity"></div>
     </div>
   </div>
   <div class="window-content">
@@ -1076,9 +1066,9 @@ body:hover {
   <div class="window-titlebar drag-handle" data-window="arsenal">
     <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">Arsenal.app</span>
     <div class="window-controls">
-      <div class="traffic-light close" data-action="close" data-window="arsenal"></div>
-      <div class="traffic-light minimize" data-action="minimize" data-window="arsenal"></div>
-      <div class="traffic-light maximize" data-action="maximize" data-window="arsenal"></div>
+      <div class="traffic-light close" tabindex="0" role="button" data-action="close" data-window="arsenal"></div>
+      <div class="traffic-light minimize" tabindex="0" role="button" data-action="minimize" data-window="arsenal"></div>
+      <div class="traffic-light maximize" tabindex="0" role="button" data-action="maximize" data-window="arsenal"></div>
     </div>
   </div>
   <div class="window-content">
@@ -1097,16 +1087,16 @@ body:hover {
   <div class="window-titlebar drag-handle" data-window="projects">
     <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">Projects.app</span>
     <div class="window-controls">
-      <div class="traffic-light close" data-action="close" data-window="projects"></div>
-      <div class="traffic-light minimize" data-action="minimize" data-window="projects"></div>
-      <div class="traffic-light maximize" data-action="maximize" data-window="projects"></div>
+      <div class="traffic-light close" tabindex="0" role="button" data-action="close" data-window="projects"></div>
+      <div class="traffic-light minimize" tabindex="0" role="button" data-action="minimize" data-window="projects"></div>
+      <div class="traffic-light maximize" tabindex="0" role="button" data-action="maximize" data-window="projects"></div>
     </div>
   </div>
   <div class="window-content finder-window">
     <div class="finder-sidebar">
-      <div class="sidebar-item active" data-project="court">Court</div>
-      <div class="sidebar-item" data-project="buddybot">BuddyBot</div>
-      <div class="sidebar-item" data-project="vital">VITAL</div>
+      <div class="sidebar-item active" tabindex="0" role="button" data-project="court">Court</div>
+      <div class="sidebar-item" tabindex="0" role="button" data-project="buddybot">BuddyBot</div>
+      <div class="sidebar-item" tabindex="0" role="button" data-project="vital">VITAL</div>
     </div>
     <div class="finder-main">
       <div id="finder-project-content">
@@ -1121,9 +1111,9 @@ body:hover {
   <div class="window-titlebar drag-handle" data-window="contact">
     <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">Contact.app</span>
     <div class="window-controls">
-      <div class="traffic-light close" data-action="close" data-window="contact"></div>
-      <div class="traffic-light minimize" data-action="minimize" data-window="contact"></div>
-      <div class="traffic-light maximize" data-action="maximize" data-window="contact"></div>
+      <div class="traffic-light close" tabindex="0" role="button" data-action="close" data-window="contact"></div>
+      <div class="traffic-light minimize" tabindex="0" role="button" data-action="minimize" data-window="contact"></div>
+      <div class="traffic-light maximize" tabindex="0" role="button" data-action="maximize" data-window="contact"></div>
     </div>
   </div>
   <div class="window-content">
@@ -1142,7 +1132,7 @@ body:hover {
         <span>LinkedIn</span><strong>annika-pasaje</strong>
       </button>
       <button class="contact-btn" onclick="copyText('https://www.facebook.com/annika.mae.pasaje/')">
-        <span>Facebook</span><strong>annika.mae.pasaje</strong>
+        <span>Facebook</strong>annika.mae.pasaje</span>
       </button>
     </div>
   </div>
@@ -1153,9 +1143,9 @@ body:hover {
   <div class="window-titlebar drag-handle" data-window="experience">
     <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">Experience.app</span>
     <div class="window-controls">
-      <div class="traffic-light close" data-action="close" data-window="experience"></div>
-      <div class="traffic-light minimize" data-action="minimize" data-window="experience"></div>
-      <div class="traffic-light maximize" data-action="maximize" data-window="experience"></div>
+      <div class="traffic-light close" tabindex="0" role="button" data-action="close" data-window="experience"></div>
+      <div class="traffic-light minimize" tabindex="0" role="button" data-action="minimize" data-window="experience"></div>
+      <div class="traffic-light maximize" tabindex="0" role="button" data-action="maximize" data-window="experience"></div>
     </div>
   </div>
   <div class="window-content">
@@ -1205,9 +1195,9 @@ body:hover {
   <div class="window-titlebar drag-handle" data-window="terminal">
     <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">Terminal</span>
     <div class="window-controls">
-      <div class="traffic-light close" data-action="close" data-window="terminal"></div>
-      <div class="traffic-light minimize" data-action="minimize" data-window="terminal"></div>
-      <div class="traffic-light maximize" data-action="maximize" data-window="terminal"></div>
+      <div class="traffic-light close" tabindex="0" role="button" data-action="close" data-window="terminal"></div>
+      <div class="traffic-light minimize" tabindex="0" role="button" data-action="minimize" data-window="terminal"></div>
+      <div class="traffic-light maximize" tabindex="0" role="button" data-action="maximize" data-window="terminal"></div>
     </div>
   </div>
   <div class="window-content" style="padding:0; display:flex; flex-direction:column; height:100%;">
@@ -1313,6 +1303,19 @@ let activeWindow = null;
 function openWindow(id) {
   const win = windows[id];
   if (!win) return;
+  // Center window in the desktop viewport (below top bar, above dock),
+  // unless it is currently maximized.
+  if (!win.classList.contains('maximized')) {
+    const topBar = 28;
+    const dockBottom = 80; // dock bottom:16px + height 64px
+    const vw = innerWidth;
+    const vh = innerHeight - topBar - dockBottom;
+    const left = Math.max(0, (vw - win.offsetWidth) / 2);
+    const top = topBar + Math.max(0, (vh - win.offsetHeight) / 2);
+    win.style.left = `${left}px`;
+    win.style.top = `${top}px`;
+  }
+
   // Close all others, open this one
   Object.values(windows).forEach(w => {
     w.classList.remove('open');
@@ -1369,6 +1372,15 @@ document.querySelectorAll('.app-icon').forEach(icon => {
     const app = icon.dataset.app;
     openWindow(app);
   });
+
+  /* Keyboard support: Enter or Space activates app icon */
+  icon.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const app = icon.dataset.app;
+      openWindow(app);
+    }
+  });
 });
 
 /* Dock item click handlers */
@@ -1386,6 +1398,23 @@ document.querySelectorAll('.dock-item').forEach(item => {
       openWindow(app);
     }
   });
+
+  /* Keyboard support: Enter or Space activates dock item */
+  item.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const app = item.dataset.app;
+      if (app === 'finder') {
+        return;
+      }
+      const win = windows[app];
+      if (win && win.classList.contains('open')) {
+        closeWindow(app);
+      } else {
+        openWindow(app);
+      }
+    }
+  });
 });
 
 /* Traffic light buttons */
@@ -1398,9 +1427,34 @@ document.querySelectorAll('.traffic-light').forEach(btn => {
     if (action === 'minimize') minimizeWindow(id);
     if (action === 'maximize') maximizeWindow(id);
   });
+
+  /* Keyboard support: Enter or Space activates traffic-light */
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      e.stopPropagation();
+      const action = btn.dataset.action;
+      const id = btn.dataset.window;
+      if (action === 'close') closeWindow(id);
+      if (action === 'minimize') minimizeWindow(id);
+      if (action === 'maximize') maximizeWindow(id);
+    }
+  });
 });
 
 /* Draggable windows */
+const TOP_BAR_HEIGHT = 28;
+const DOCK_BOTTOM = 80; // dock bottom:16px + height 64px
+
+function clampWindow(winEl) {
+  const left = parseFloat(winEl.style.left) || 0;
+  const top = parseFloat(winEl.style.top) || 0;
+  const maxX = Math.max(0, innerWidth - winEl.offsetWidth);
+  const maxY = Math.max(TOP_BAR_HEIGHT, innerHeight - DOCK_BOTTOM - winEl.offsetHeight);
+  winEl.style.left = `${Math.min(Math.max(left, 0), maxX)}px`;
+  winEl.style.top = `${Math.min(Math.max(top, TOP_BAR_HEIGHT), maxY)}px`;
+}
+
 function makeDraggable(winEl) {
   const titlebar = winEl.querySelector('.drag-handle');
   if (!titlebar) return;
@@ -1426,6 +1480,7 @@ function makeDraggable(winEl) {
     const dy = e.clientY - startY;
     winEl.style.left = `${initialLeft + dx}px`;
     winEl.style.top = `${initialTop + dy}px`;
+    clampWindow(winEl);
     winEl.style.transform = 'translate(0,0) scale(1)';
     winEl.classList.remove('maximized');
   });
@@ -1437,6 +1492,15 @@ function makeDraggable(winEl) {
 }
 
 Object.values(windows).forEach(makeDraggable);
+
+/* Re-clamp windows on resize so a dragged window never ends up off-screen */
+window.addEventListener('resize', () => {
+  Object.values(windows).forEach(win => {
+    if (win.classList.contains('open') && !win.classList.contains('minimized')) {
+      clampWindow(win);
+    }
+  });
+});
 
 /* Click on window content brings to front */
 document.querySelectorAll('.window').forEach(win => {
@@ -1486,6 +1550,12 @@ renderProject('court');
 
 sidebarItems.forEach(item => {
   item.addEventListener('click', () => renderProject(item.dataset.project));
+  item.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      renderProject(item.dataset.project);
+    }
+  });
 });
 
 /* =========================================================
@@ -1497,7 +1567,10 @@ const terminalInput = document.getElementById('terminal-input');
 function terminalPrint(text, className = '') {
   const line = document.createElement('div');
   line.className = 'terminal-line ' + className;
-  line.textContent = text;
+  // innerHTML is safe here: all callers pass trusted, app-controlled markup
+  // (prompt spans, &bull; entities, color spans). textContent would escape
+  // them and render raw literal HTML instead.
+  line.innerHTML = text;
   terminalScreen.appendChild(line);
   terminalScreen.scrollTop = terminalScreen.scrollHeight;
 }
