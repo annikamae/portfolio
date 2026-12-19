@@ -11,7 +11,7 @@ Personal portfolio showcasing my experience, projects, skills, and background as
 - **Terminal.app** — Command-line emulator with `help`, `whoami`, `skills`, `projects`, `clear`, and `exit` commands
 
 ## 🚀 Live Site
-Visit the live portfolio: [https://annikamae.github.io/portfolio](https://annikamae.github.io/portfolio)
+Visit the live portfolio: [https://about-annika.vercel.app/](https://about-annika.vercel.app/)
 
 ## 🛠️ Tech Stack
 - **HTML5** / **CSS3** (Responsive dark-mode glassmorphic desktop OS design)
