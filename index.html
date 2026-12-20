@@ -1741,29 +1741,13 @@ setTimeout(() => {
 /* =========================================================
    WEB AUDIO API - CLICK SOUND FX & MUTE TOGGLE
    ========================================================= */
-const clickSoundContext = new (window.AudioContext || window.webkitAudioContext)();
+const clickSound = new Audio('/img/mouse-click.mp3');
 let isMuted = false;
 
 function createClickSound() {
   if (isMuted) return;
-  try {
-    const oscillator = clickSoundContext.createOscillator();
-    const gainNode = clickSoundContext.createGain();
-
-    oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(1000, clickSoundContext.currentTime);
-    oscillator.frequency.exponentialRampToValueAtTime(2000, clickSoundContext.currentTime + 0.1);
-
-    gainNode.gain.setValueAtTime(0.1, clickSoundContext.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.01, clickSoundContext.currentTime + 0.1);
-
-    oscillator.connect(gainNode);
-    gainNode.connect(clickSoundContext.destination);
-    oscillator.start();
-    oscillator.stop(clickSoundContext.currentTime + 0.1);
-  } catch (e) {
-    // Ignore errors if context is suspended
-  }
+  clickSound.currentTime = 0;
+  clickSound.play().catch(e => console.log('Audio playback failed', e));
 }
 
 function toggleMute() {
@@ -1773,13 +1757,6 @@ function toggleMute() {
     muteBtn.textContent = isMuted ? 'Unmute' : 'Mute';
   }
 }
-
-// Auto-resume context on first user interaction
-document.addEventListener('click', () => {
-  if (clickSoundContext.suspended) {
-    clickSoundContext.resume();
-  }
-}, { once: true });
 
 // Apply click sound to all interactive elements
 document.querySelectorAll('.dock-item, .app-icon, .traffic-light, .contact-btn, #terminal-input').forEach(el => {
